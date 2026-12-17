@@ -129,7 +129,7 @@ async function saveAndTestSheetConnection(){
   const sep=url.includes('?')?'&':'?';
   const res=await fetch(`${url}${sep}action=getAll`,{method:'GET',redirect:'follow'});
   const json=JSON.parse(await res.text());
-  if(json && (json.ok===true || json.status==='ok')){
+  if (json && (json.ok === true || json.status === 'ok')) {
    document.getElementById('dot').classList.add('on');
    document.getElementById('statusText').textContent='Terhubung • MotoCare DB';
    let d=json.data||{};
