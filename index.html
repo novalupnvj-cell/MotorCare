@@ -1,78 +1,102 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MotoCare — Catatan Servis & Belanja Kendaraan</title>
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MotoCare</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,sans-serif}
-body{margin:0;background:#070C17;color:#F8FAFC}.wrap{max-width:430px;margin:auto;min-height:100dvh;background:#0B1221;padding-bottom:90px}
-header{position:sticky;top:0;background:#0B1221;border-bottom:1px solid #1E293B;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+body{margin:0;background:#070C17;color:#F8FAFC}
+.wrap{max-width:430px;margin:auto;min-height:100dvh;background:#0B1221;padding-bottom:90px}
+header{position:sticky;top:0;background:#0B1221;border-bottom:1px solid #1E293B;padding:14px 16px;display:flex;justify-content:space-between}
 .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#F97316,#EA580C);display:flex;align-items:center;justify-content:center}
 .card{background:#131D33;border:1px solid #1E293B;border-radius:16px;padding:16px;margin:14px}
-.btn{background:linear-gradient(135deg,#F97316,#EA580C);color:#fff;border:0;padding:13px;border-radius:12px;font-weight:800;width:100%}
-.btn2{background:#1A2744;color:#FB923C;border:1px solid #F9731666;padding:12px;border-radius:12px;font-weight:700}
-input{width:100%;padding:12px;background:#0B1221;border:1px solid #1E293B;border-radius:10px;color:#fff;margin:6px 0 12px}
+.btn{background:linear-gradient(135deg,#F97316,#EA580C);color:#fff;border:0;padding:13px;border-radius:12px;font-weight:800;width:100%;margin-top:8px}
+.btn2{background:#1A2744;color:#FB923C;border:1px solid #F9731666;padding:10px;border-radius:12px;font-weight:700}
+input,select{width:100%;padding:12px;background:#0B1221;border:1px solid #1E293B;border-radius:10px;color:#fff;margin:6px 0 10px}
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#0B1221;border-top:1px solid #1E293B;display:flex;justify-content:space-around;padding:10px 4px}
-nav button{background:none;border:0;color:#94A3B8;font-size:11px;font-weight:700}nav button.active{color:#FB923C}
-.page{display:none}.page.active{display:block}small{color:#94A3B8}.orange{color:#FB923C}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 14px}.grid .card{margin:0}
-.badge{background:#F9731626;color:#FB923C;border:1px solid #F9731655;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:700}
+nav button{background:none;border:0;color:#94A3B8;font-size:11px;font-weight:700}
+nav button.active{color:#FB923C}
+.page{display:none}.page.active{display:block}
+small{color:#94A3B8}.orange{color:#FB923C}
+.badge{background:#F9731626;color:#FB923C;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:700}
 .dot{width:8px;height:8px;border-radius:50%;background:#64748B;display:inline-block}.dot.on{background:#34D399}
+img{width:100%;border-radius:12px}
 </style></head><body><div class="wrap">
-<header><div style="display:flex;gap:10px;align-items:center"><div class="logo">🏍️</div>
-<div><b>MotoCare</b> <span class="badge">ID</span><br>
-<small><span id="dot" class="dot"></span> <span id="statusText">Belum Terhubung</span></small></div></div>
-<button class="btn2" onclick="show('garasi')">⚙️ Sheet</button></header>
 
-<div class="card"><small>Kendaraan</small><br><b>【Honda】 Vario 160 (B 4189 KVY)</b> <span class="badge">12.150 KM</span></div>
+<header>
+<div style="display:flex;gap:10px;align-items:center">
+<div class="logo">🏍️</div>
+<div><b>MotoCare</b> <span class="badge">ID</span><br>
+<small><span id="dot" class="dot"></span> <span id="statusText">Belum Terhubung</span></small></div>
+</div>
+<button class="btn2" onclick="show('garasi')">⚙️ Sheet</button>
+</header>
+
+<div class="card"><small>Kendaraan Aktif</small>
+<select id="activeVehicle" onchange="render()"></select>
+<div id="activeInfo"></div></div>
 
 <section id="beranda" class="page active">
-<div class="card"><button class="btn" onclick="show('belanja')">📸 Foto Struk AI</button></div>
-<div class="grid"><div class="card"><small>Belanja Bulan Ini</small><h2 id="totalBulan">Rp0</h2></div>
-<div class="card"><small>Belanja Tahun Ini</small><h2 class="orange" id="total">Rp0</h2></div></div>
-<div class="card"><b>⚠️ Peringatan Servis</b><p>Oli sisa <b class="orange">350 KM</b></p></div>
-<div class="card"><b>Rekomendasi Service Vario 160</b>
-<p>Oli Mesin — sisa 350 KM<br>Rem — sisa 2.850 KM<br>Servis CVT — sisa 3.850 KM<br>V-Belt — sisa 11.850 KM</p></div>
+<div class="card"><button class="btn" onclick="show('belanja')">📸 Foto Struk Service</button></div>
+<div class="card"><small>Total Belanja dari Sheet</small><h2 class="orange" id="total">Rp0</h2></div>
+<div class="card"><b>Pengingat</b><div id="reminderList"></div></div>
 </section>
 
 <section id="belanja" class="page">
-<div class="card"><h2>Foto Struk + Gemini AI</h2><small>Foto struk, bukan scan. Gemini yang membaca.</small>
-<input type="file" accept="image/*" capture="environment">
-<input placeholder="Gemini API Key AIzaSy...">
-<button class="btn" onclick="contoh()">Coba Contoh Struk</button><div id="hasil"></div></div>
-<div class="card"><h2>Catatan Belanja</h2><div id="list"></div></div>
-<div class="card"><h3>Tambah Manual</h3>
-<input id="bengkel" placeholder="Nama bengkel">
-<input id="item" placeholder="Item: Oli MPX2">
-<input id="harga" type="number" placeholder="Harga">
-<button class="btn" onclick="tambah()">Simpan</button></div>
+<div class="card"><h2>Foto Struk + Gemini AI</h2>
+<small>Foto struknya, Gemini yang membaca. Hasilnya bisa diedit sebelum disimpan ke Sheet.</small>
+<input id="geminiKey" type="password" placeholder="Gemini API Key AIzaSy...">
+<input id="receiptFile" type="file" accept="image/*" capture="environment" onchange="previewReceipt(event)">
+<div id="preview"></div>
+<button class="btn" onclick="readReceipt()">🤖 Baca Struk Pakai Gemini</button>
+<p id="aiStatus"><small>Belum ada foto</small></p>
+
+<label><small>Nama Bengkel</small></label>
+<input id="rBengkel" placeholder="Nama bengkel">
+<label><small>Tanggal</small></label>
+<input id="rTanggal" type="date">
+<label><small>KM Saat Service</small></label>
+<input id="rKm" type="number" placeholder="Contoh 2020">
+<div id="receiptItems"></div>
+<button class="btn2" style="width:100%" onclick="addItem()">+ Tambah Item</button>
+<button class="btn" onclick="saveReceipt()">💾 Simpan Struk ke Sheet</button>
+</div>
+
+<div class="card"><h2>Catatan Belanja</h2><div id="belanjaList"></div></div>
 </section>
 
 <section id="bengkelPage" class="page">
 <div class="card"><h2>Bengkel Termurah</h2>
-<small>Hanya dari struk asli, bukan harga dummy.</small><div id="termurah"></div></div>
+<small>Hanya dari struk asli di Sheet.</small>
+<div id="termurah"></div></div>
 </section>
 
 <section id="pengingat" class="page">
-<div class="card"><h2>Pengingat</h2>
-<p><b>Oli</b> — sisa 350 KM</p><hr><p><b>Rem</b> — sisa 2.850 KM</p><hr>
-<p><b>Busi</b> — sisa 3.850 KM</p><hr><p><b>V-Belt</b> — sisa 11.850 KM</p></div>
+<div class="card"><h2>Pengingat Service</h2><div id="reminderList2"></div></div>
 </section>
 
 <section id="garasi" class="page">
 <div class="card"><h2>Hubungkan Google Sheet</h2>
-<small>Database utama <span class="orange">"MotoCare DB"</span> via Apps Script</small>
-<p id="sheetResult">Belum terhubung</p>
+<p id="sheetResult"><small>Belum terhubung</small></p>
 <input id="sheetUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
-<button class="btn" onclick="saveAndTestSheetConnection()">Simpan & Tes Koneksi</button></div>
+<button class="btn" onclick="connectSheet()">Simpan & Tes Koneksi</button>
+</div>
 
-<div class="card"><b class="orange">PANDUAN 4 LANGKAH</b>
-<p><small>1. Google Sheet <b>MotoCare DB</b>, 4 tab: Kendaraan, Belanja, Pengingat, Setting.<br>
-2. Header di <b>baris ke-4</b>, data baris ke-5:<br>
-Kendaraan: plat|merk|tipe|tahun|km|jenis<br>
-Belanja: tanggal|bengkel|item|kategori|harga|km|kendaraan|id_struk<br>
-Pengingat: item|interval_km|km_terakhir|kendaraan<br>
-Setting: key|value<br>
-3. Deploy Apps Script, Anyone.<br>
-4. Paste URL /exec, Tes Koneksi.</small></p></div>
+<div class="card"><h2>➕ Tambah Kendaraan</h2>
+<small>Disimpan langsung ke tab Kendaraan di Sheet.</small>
+<input id="vPlat" placeholder="Plat: B 4546 SEL">
+<input id="vMerk" placeholder="Merk">
+<input id="vTipe" placeholder="Tipe / Model">
+<input id="vTahun" type="number" placeholder="Tahun">
+<input id="vKm" type="number" placeholder="KM sekarang">
+<select id="vJenis">
+<option>Matic</option><option>Sport</option>
+<option>Bebek</option><option>Mobil</option>
+</select>
+<button class="btn" onclick="addVehicle()">💾 Simpan Kendaraan ke Sheet</button>
+<p id="vehicleStatus"></p>
+</div>
+
+<div class="card"><h2>Kendaraanku</h2><div id="vehicleList"></div></div>
 </section>
 </div>
 
@@ -85,62 +109,229 @@ Setting: key|value<br>
 </nav>
 
 <script>
-let belanja=JSON.parse(localStorage.getItem('motocare_belanja')||'[]');
+let kendaraan=[], belanja=[], pengingat=[];
+let receiptBase64='', receiptMime='image/jpeg';
+let items=[{nama:'',harga:0,kategori:'Oli'}];
+
+const $=id=>document.getElementById(id);
 const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+sheetUrl.value=localStorage.getItem('motocare_sheet_url')||'';
+geminiKey.value=localStorage.getItem('motocare_gemini_key')||'';
+rTanggal.value=new Date().toISOString().slice(0,10);
+
 function show(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+ $(id).classList.add('active');
+ if(btn){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+ }
  render();
 }
+
+function activePlat(){return activeVehicle.value}
+function activeVeh(){return kendaraan.find(v=>String(v.plat).toUpperCase()===String(activePlat()).toUpperCase())}
+
 function render(){
- let t=belanja.reduce((a,b)=>a+ +b.harga,0);
- total.textContent=rp(t);totalBulan.textContent=rp(t);
- list.innerHTML=belanja.length?belanja.map(b=>
-  `<p><b>${b.item}</b><br><small>${b.tanggal} • ${b.bengkel}</small><br>${rp(b.harga)}</p><hr>`).join('')
-  :'<small>Belum ada struk, foto dulu</small>';
- if(!belanja.length){termurah.innerHTML='<p><b>Belum ada struk, foto dulu</b></p>';return}
- let g={};belanja.forEach(b=>{(g[b.item]=g[b.item]||[]).push(b)});
- termurah.innerHTML=Object.entries(g).map(([item,arr])=>{
-  let s=[...arr].sort((a,b)=>a.harga-b.harga);
-  return `<p><b>${item}</b><br>🏆 PALING MURAH: ${s[0].bengkel} — ${rp(s[0].harga)}</p><hr>`}).join('');
- localStorage.setItem('motocare_belanja',JSON.stringify(belanja));
-}
-function tambah(){
- belanja.unshift({tanggal:new Date().toISOString().slice(0,10),
- bengkel:bengkel.value||'Bengkel Umum',item:item.value,harga:+harga.value});render();
-}
-function contoh(){
- hasil.innerHTML='<p>Gemini membaca struk...</p>';
- setTimeout(()=>{hasil.innerHTML=
- `<p><b>AHASS Sentosa Motor</b><br>Oli MPX2 Rp58.000<br>Jasa Rp25.000</p>
-  <button class="btn" onclick="belanja.unshift({tanggal:new Date().toISOString().slice(0,10),bengkel:'AHASS Sentosa Motor',item:'Oli MPX2',harga:58000});render()">Simpan ke Belanja</button>`},700);
+ const old=activeVehicle.value;
+ activeVehicle.innerHTML=kendaraan.length
+  ? kendaraan.map(v=>`<option value="${v.plat}">${v.merk} ${v.tipe} (${v.plat})</option>`).join('')
+  : '<option value="">Belum ada kendaraan, hubungkan Sheet</option>';
+ if(old && kendaraan.some(v=>v.plat===old)) activeVehicle.value=old;
+
+ const v=activeVeh();
+ activeInfo.innerHTML=v
+  ? `<b>${v.merk} ${v.tipe}</b> <span class="badge">${Number(v.km||0).toLocaleString('id-ID')} KM</span><br><small>${v.plat} • ${v.jenis} • ${v.tahun}</small>`
+  : '<small>Data kendaraan belum termuat</small>';
+
+ vehicleList.innerHTML=kendaraan.length
+  ? kendaraan.map(x=>`<p><b>${x.merk} ${x.tipe}</b><br><small>${x.plat} • ${x.jenis} • ${x.tahun} • ${Number(x.km||0).toLocaleString('id-ID')} KM</small></p><hr>`).join('')
+  : '<small>Belum ada kendaraan</small>';
+
+ total.textContent=rp(belanja.reduce((a,b)=>a+Number(b.harga||0),0));
+
+ belanjaList.innerHTML=belanja.length
+  ? [...belanja].reverse().map(b=>`<p><b>${b.item}</b><br><small>${b.tanggal} • ${b.bengkel} • ${b.kendaraan}</small><br>${rp(b.harga)}</p><hr>`).join('')
+  : '<small>Belum ada struk, foto dulu</small>';
+
+ if(!belanja.length){
+  termurah.innerHTML='<p><b>Belum ada struk, foto dulu</b></p>';
+ }else{
+  let g={};
+  belanja.forEach(b=>{(g[b.item]=g[b.item]||[]).push(b)});
+  termurah.innerHTML=Object.entries(g).map(([item,arr])=>{
+   let s=[...arr].sort((a,b)=>a.harga-b.harga);
+   return `<p><b>${item}</b><br>🏆 ${s[0].bengkel} — ${rp(s[0].harga)}<br><small>${arr.length} struk bukti</small></p><hr>`;
+  }).join('');
+ }
+
+ const rem=v?pengingat.filter(p=>String(p.kendaraan).toUpperCase()===String(v.plat).toUpperCase()):[];
+ const remHtml=rem.length
+  ? rem.map(p=>{
+     const sisa=Number(p.interval_km)- (Number(v.km)-Number(p.km_terakhir));
+     return `<p><b>${p.item}</b> — sisa ${sisa.toLocaleString('id-ID')} KM</p><hr>`;
+    }).join('')
+  : '<small>Belum ada pengingat untuk kendaraan ini</small>';
+ reminderList.innerHTML=remHtml;
+ reminderList2.innerHTML=remHtml;
+
+ receiptItems.innerHTML=items.map((it,i)=>`
+ <div style="border:1px solid #1E293B;border-radius:12px;padding:10px;margin:8px 0">
+  <input value="${it.nama||''}" placeholder="Nama item"
+   oninput="items[${i}].nama=this.value">
+  <input type="number" value="${it.harga||0}" placeholder="Harga"
+   oninput="items[${i}].harga=Number(this.value)">
+  <select onchange="items[${i}].kategori=this.value">
+   ${['Oli','Sparepart','Jasa','Aksesoris'].map(c=>
+     `<option ${it.kategori===c?'selected':''}>${c}</option>`).join('')}
+  </select>
+ </div>`).join('');
 }
 
-// BAGIAN YANG DIPERBAIKI: terima ok:true DAN status:ok
-async function saveAndTestSheetConnection(){
- const url=document.getElementById('sheetUrl').value.trim();
- const resultEl=document.getElementById('sheetResult');
+async function getSheet(){
+ const url=sheetUrl.value.trim();
+ const sep=url.includes('?')?'&':'?';
+ const res=await fetch(`${url}${sep}action=getAll`,{method:'GET',redirect:'follow'});
+ const json=JSON.parse(await res.text());
+ if(!(json.ok===true || json.status==='ok')) throw new Error(json.message||'Respons tidak valid');
+ return json.data||{};
+}
+
+async function connectSheet(){
+ const url=sheetUrl.value.trim();
  if(!url.startsWith('https://script.google.com/')){
-  resultEl.textContent='❌ URL tidak valid';return;
+  sheetResult.textContent='❌ URL tidak valid';return;
  }
- resultEl.textContent='Menguji koneksi...';
+ localStorage.setItem('motocare_sheet_url',url);
+ sheetResult.textContent='Menghubungkan...';
  try{
-  const sep=url.includes('?')?'&':'?';
-  const res=await fetch(`${url}${sep}action=getAll`,{method:'GET',redirect:'follow'});
-  const json=JSON.parse(await res.text());
-  if (json && (json.ok === true || json.status === 'ok')) {
-   document.getElementById('dot').classList.add('on');
-   document.getElementById('statusText').textContent='Terhubung • MotoCare DB';
-   let d=json.data||{};
-   if(Array.isArray(d.belanja)&&d.belanja.length){belanja=d.belanja;render()}
-   resultEl.innerHTML='✅ Sukses terhubung ke MotoCare DB!'+
-    ((d.kendaraan&&d.kendaraan.length)?'':'<br><small>Data masih kosong [], isi baris ke-5.</small>');
-  }else{throw new Error(json.message||'Respons tidak valid')}
- }catch(err){
-  resultEl.textContent='❌ Gagal koneksi: '+err.message;
+  const d=await getSheet();
+  kendaraan=d.kendaraan||[];
+  belanja=d.belanja||[];
+  pengingat=d.pengingat||[];
+  dot.classList.add('on');
+  statusText.textContent='Terhubung • MotoCare DB';
+  sheetResult.innerHTML='✅ Sukses terhubung ke MotoCare DB!<br><small>'+
+   kendaraan.length+' kendaraan, '+belanja.length+' belanja, '+
+   pengingat.length+' pengingat</small>';
+  render();
+ }catch(e){
+  sheetResult.textContent='❌ Gagal: '+e.message;
  }
 }
+
+async function postSheet(payload){
+ const url=sheetUrl.value.trim();
+ if(!url) throw new Error('Hubungkan Sheet dulu');
+ await fetch(url,{
+  method:'POST',
+  mode:'no-cors',
+  headers:{'Content-Type':'text/plain;charset=utf-8'},
+  body:JSON.stringify(payload)
+ });
+ await new Promise(r=>setTimeout(r,1500));
+ await connectSheet();
+}
+
+async function addVehicle(){
+ const v={
+  plat:vPlat.value.trim().toUpperCase(),
+  merk:vMerk.value.trim(),
+  tipe:vTipe.value.trim(),
+  tahun:Number(vTahun.value),
+  km:Number(vKm.value),
+  jenis:vJenis.value
+ };
+ if(!v.plat||!v.merk||!v.tipe){
+  vehicleStatus.textContent='❌ Plat, merk, tipe wajib diisi';return;
+ }
+ vehicleStatus.textContent='Menyimpan ke Sheet...';
+ try{
+  await postSheet({action:'addKendaraan',kendaraan:v,...v});
+  vehicleStatus.textContent='✅ Kendaraan tersimpan, cek tab Kendaraan di Sheet';
+ }catch(e){
+  vehicleStatus.textContent='❌ '+e.message;
+ }
+}
+
+function previewReceipt(e){
+ const file=e.target.files[0];
+ if(!file)return;
+ receiptMime=file.type||'image/jpeg';
+ const reader=new FileReader();
+ reader.onload=()=>{
+  preview.innerHTML=`<img src="${reader.result}">`;
+  receiptBase64=String(reader.result).split(',')[1];
+  aiStatus.textContent='Foto siap, klik Baca Struk';
+ };
+ reader.readAsDataURL(file);
+}
+
+function addItem(){
+ items.push({nama:'',harga:0,kategori:'Sparepart'});
+ render();
+}
+
+async function readReceipt(){
+ const key=geminiKey.value.trim();
+ if(!receiptBase64){aiStatus.textContent='❌ Foto struk dulu';return}
+ if(!key){aiStatus.textContent='❌ Isi Gemini API Key dulu';return}
+ localStorage.setItem('motocare_gemini_key',key);
+ aiStatus.textContent='Gemini sedang membaca struk...';
+ try{
+  const prompt='Baca struk bengkel ini. Kembalikan JSON saja: {"bengkel":"","tanggal":"YYYY-MM-DD","items":[{"nama":"","harga":0,"kategori":"Oli|Sparepart|Jasa|Aksesoris"}]}';
+  const res=await fetch(
+   'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(key),
+   {method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+     contents:[{parts:[
+      {text:prompt},
+      {inlineData:{mimeType:receiptMime,data:receiptBase64}}
+     ]}],
+     generationConfig:{responseMimeType:'application/json'}
+    })});
+  const data=await res.json();
+  if(!res.ok) throw new Error(data.error?.message||'Gemini gagal');
+  const text=data.candidates[0].content.parts[0].text;
+  const parsed=JSON.parse(text.replace(/```json|```/g,'').trim());
+  rBengkel.value=parsed.bengkel||'';
+  if(parsed.tanggal) rTanggal.value=parsed.tanggal;
+  items=parsed.items||items;
+  aiStatus.textContent='✅ Struk terbaca, cek lalu Simpan ke Sheet';
+  render();
+ }catch(e){
+  aiStatus.textContent='❌ '+e.message;
+ }
+}
+
+async function saveReceipt(){
+ const v=activeVeh();
+ if(!v){aiStatus.textContent='❌ Pilih kendaraan dulu';return}
+ const valid=items.filter(i=>i.nama.trim());
+ if(!valid.length){aiStatus.textContent='❌ Item masih kosong';return}
+
+ const id='STRUK-'+Date.now().toString().slice(-6);
+ const rows=valid.map(i=>({
+  tanggal:rTanggal.value,
+  bengkel:rBengkel.value.trim()||'Bengkel Umum',
+  item:i.nama.trim(),
+  kategori:i.kategori,
+  harga:Number(i.harga||0),
+  km:Number(rKm.value||v.km||0),
+  kendaraan:v.plat,
+  id_struk:id
+ }));
+
+ aiStatus.textContent='Menyimpan struk ke Sheet...';
+ try{
+  await postSheet({action:'addBelanja',rows:rows,items:rows});
+  aiStatus.textContent='✅ Struk tersimpan, cek tab Belanja di Sheet';
+ }catch(e){
+  aiStatus.textContent='❌ '+e.message;
+ }
+}
+
 render();
+if(sheetUrl.value) connectSheet();
 </script>
 </body></html>
