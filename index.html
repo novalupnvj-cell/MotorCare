@@ -1,337 +1,2851 @@
+
+Gemini
+New chat
+Library
+Images
+Scheduled
+Customize
+
+More
+New notebook
+Panduan Strategi Konten dan Pemasaran Video AI Berbasis Prompt
+Arsitektur dan Strategi Kanvas Model Bisnis
+Strategi Konten Viral dan Humanis Berbasis AI 2026
+All notebooks
+Aplikasi MotoCare Mobile
+Pencatat dan Perbandingan Belanja
+Membuka Panel Google Drive
+Desain Stiker E-Money
+Permintaan Terjemahan Teks Bahasa Inggris
+Permintaan Terjemahan Teks Bahasa Inggris
+Python Guess the Number Game
+Permintaan Terjemahan Bahasa Inggris ke Indonesia
+Permintaan Terjemahan Teks Bahasa Inggris
+Permintaan Terjemahan Teks Bahasa Inggris
+Poster Promosi Pendakian Gunung Gede
+Permintaan Terjemahan Bahasa Inggris ke Indonesia
+Linux File System Hierarchy Explained
+Permintaan Terjemahan Teks Bahasa Inggris
+Permintaan Terjemahan Teks Bahasa Inggris
+Permintaan Terjemahan Teks Bahasa Inggris
+Permintaan Terjemahan Teks Bahasa Inggris
+Permintaan Terjemahan Teks Bahasa Inggris
+Permintaan Terjemahan Teks Bahasa Inggris
+Permintaan Terjemahan Teks Bahasa Inggris
+Panduan Freelance Input Data Dolar
+Analisis Teknikal Saham: Rebound vs Reversal
+Arti Kode Nomor 008 di Indonesia
+Korupsi Partai Politik Sejak Era Habibie
+AppSheet vs. Apps Script: Perbedaan Utama
+Dell 3050 ke HP EliteBook HDMI
+Deskripsi Ahli Google Apps Script
+Google Workspace untuk Digital Marketing
+Ubah PDF Menjadi Audio
+Conversation with Gemini
+Buatkan web app mobile-first "MotoCare" Bahasa Indonesia, dark navy + orange, max-width 430px, bottom nav: Beranda, Belanja, Bengkel Murah, Pengingat, Kendaraanku.
+
+
+
+POV: PEMILIK kendaraan, bukan bengkel. Tujuan: 1) Catat belanja bengkel, 2) Rekomendasi service sesuai jenis kendaraan, 3) Bengkel termurah, 4) Pengingat oli & sparepart.
+
+
+
+ARSITEKTUR: Web App + Google Sheet "MotoCare DB" sebagai database utama via Apps Script Web App (tanpa server). 4 tab, header baris ke-4: Kendaraan (plat|merk|tipe|tahun|km|jenis), Belanja (tanggal|bengkel|item|kategori|harga|km|kendaraan|id_struk), Pengingat (item|interval_km|km_terakhir|kendaraan), Setting (key|value). Buatkan kode Apps Script doGet (getAll) + doPost (addBelanja/addKendaraan/updatePengingat) + halaman Hubungkan Sheet (input URL Web App, Tes Koneksi, panduan 4 langkah, tombol Salin Kode).
+
+
+
+FITUR UTAMA:
+
+Beranda: total belanja bulan/tahun, grafik, peringatan "Oli sisa 350 KM". 2. Catatan Belanja: list dari tab Belanja, filter kendaraan/kategori/bulan, search. 3. FOTO STRUK + GEMINI AI (input utama, BUKAN OCR biasa): User cuma foto struk -> Gemini baca -> jadi JSON {bengkel, tanggal, items:[{nama,harga,kategori}], total}. Prompt Gemini: "Baca struk ini, kembalikan JSON saja. Kategori: Oli/Sparepart/Jasa/Aksesoris. Normalisasi nama, 'oli mpx'->'Oli MPX2'. Bisa baca struk pudar/miring/tulisan tangan." Hasil bisa diedit, isi KM, Simpan -> kirim ke Sheet via doPost, update Belanja + Bengkel + Pengingat. Sediakan input Gemini API Key + mode demo "Coba Contoh Struk". 4. BENGKEL TERMURAH - ATURAN KERAS: HANYA dari struk asli di tab Belanja. DILARANG harga dummy/katalog/internet. Jika kosong, tampilkan "Belum ada struk, foto dulu". Per item yang sama, hitung per bengkel: termurah, tertinggi, rata-rata, jumlah transaksi, tanggal terakhir. Tampilkan badge PALING MURAH + selisih "Lebih mahal Rp X" + "Hemat Rp X". Search + filter kategori. Klik -> lihat semua struk bukti. 5. Rekomendasi Service: Vario 160: Oli 2.500 KM, CVT 8.000, Busi 8.000, V-Belt 24.000, Rem cek 4.000, Radiator 12.000. Status Aman/Segera/Terlambat + progress sisa KM, interval bisa diubah. 6. Pengingat: Oli, V-Belt, Busi, Filter, Rem, Ban, Aki. Hitung mundur KM. Tombol "Sudah Ganti" -> reset pengingat + masuk Belanja. 7. Kendaraanku: tambah kendaraan (merk, tipe, plat, tahun, KM, jenis Matic/Sport/Bebek/Mobil).
+OUTPUT: App web yang bisa langsung dicoba + kode Apps Script siap copy + template Sheet. Semua UI Bahasa Indonesia, semua data interaktif.
+
+Manage permissions anytime in Customize and Browser settings
+ini udah?
+
+I will now build the complete mobile-first "MotoCare" web application in a single HTML file with a dark navy and orange theme, interactive tabs, Gemini AI receipt scanning, real-receipt price comparison, service reminders, vehicle management, and Google Apps Script integration.
+
+MotoCare — Catatan Servis & Belanja Kendaraan
+Dec 17, 9:52 AM
+I have built the mobile-first MotoCare web application in a single file with a dark navy and orange theme, a 430px centered layout, 5 bottom navigation tabs, Gemini AI receipt scanning with a sample receipt mode, strict real-receipt price comparisons, service reminders and recommendations, vehicle management, and Google Apps Script integration for the MotoCare DB sheet.
+
+balesnya selalu bahasa indonesia ya
+
+Siap, mulai sekarang dan seterusnya saya akan selalu membalas dalam Bahasa Indonesia!
+
+Untuk MotoCare dan spreadsheet MotoCare DB, beri tahu saja kalau ada bagian yang ingin langsung kita sempurnakan—misalnya menambahkan kode Google Apps Script lengkap untuk dihubungkan ke sheet, mengecek tampilan/alur fitur, atau menyesuaikan bagian tertentu. Mau lanjut ke bagian mana dulu?
+
+untuk dicoba bagaimana langkahnya
+
+Untuk mencoba MotoCare dan menghubungkannya ke spreadsheet MotoCare DB di Google Drive kamu, ikuti langkah-langkah berikut:
+
+1. Buka & Siapkan Spreadsheet "MotoCare DB"
+Spreadsheet MotoCare DB sudah dibuat di Google Drive kamu. Pastikan ada 4 tab dengan header persis di baris ke-4 (baris 1–3 bisa dikosongkan atau dipakai untuk judul/catatan):
+
+Kendaraan: plat | merk | tipe | tahun | km | jenis
+
+Belanja: tanggal | bengkel | item | kategori | harga | km | kendaraan | id_struk
+
+Pengingat: item | interval_km | km_terakhir | kendaraan
+
+Setting: key | value
+
+2. Pasang Kode Google Apps Script (Code.gs)
+Di dalam spreadsheet MotoCare DB, klik menu Ekstensi → Apps Script.
+
+Hapus kode bawaan yang ada, lalu tempel kode di bawah ini:
+
+JavaScript
+const HEADER_ROW = 4;
+
+function getSheetOrCreate_(ss, name, headers) {
+  let sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+  }
+  const range = sh.getRange(HEADER_ROW, 1, 1, headers.length);
+  const current = range.getValues()[0];
+  const isEmpty = current.every(v => v === "" || v === null);
+  if (isEmpty) {
+    range.setValues([headers]);
+  }
+  return sh;
+}
+
+function initSheets_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  return {
+    kendaraan: getSheetOrCreate_(ss, "Kendaraan", ["plat", "merk", "tipe", "tahun", "km", "jenis"]),
+    belanja: getSheetOrCreate_(ss, "Belanja", ["tanggal", "bengkel", "item", "kategori", "harga", "km", "kendaraan", "id_struk"]),
+    pengingat: getSheetOrCreate_(ss, "Pengingat", ["item", "interval_km", "km_terakhir", "kendaraan"]),
+    setting: getSheetOrCreate_(ss, "Setting", ["key", "value"])
+  };
+}
+
+function readRecords_(sheet, headers) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow <= HEADER_ROW) return [];
+  const values = sheet.getRange(HEADER_ROW + 1, 1, lastRow - HEADER_ROW, headers.length).getValues();
+  return values
+    .filter(row => row.some(cell => cell !== "" && cell !== null))
+    .map(row => {
+      const obj = {};
+      headers.forEach((h, idx) => {
+        obj[h] = row[idx];
+      });
+      return obj;
+    });
+}
+
+function jsonResponse_(data) {
+  return ContentService
+    .createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  try {
+    const action = (e && e.parameter && e.parameter.action) ? e.parameter.action : "getAll";
+    const sheets = initSheets_();
+
+    if (action === "getAll") {
+      return jsonResponse_({
+        ok: true,
+        data: {
+          kendaraan: readRecords_(sheets.kendaraan, ["plat", "merk", "tipe", "tahun", "km", "jenis"]),
+          belanja: readRecords_(sheets.belanja, ["tanggal", "bengkel", "item", "kategori", "harga", "km", "kendaraan", "id_struk"]),
+          pengingat: readRecords_(sheets.pengingat, ["item", "interval_km", "km_terakhir", "kendaraan"]),
+          setting: readRecords_(sheets.setting, ["key", "value"])
+        }
+      });
+    }
+
+    return jsonResponse_({ ok: false, error: "Action tidak dikenali: " + action });
+  } catch (err) {
+    return jsonResponse_({ ok: false, error: err.message });
+  }
+}
+
+function doPost(e) {
+  try {
+    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : "{}";
+    const body = JSON.parse(raw);
+    const action = body.action || "";
+    const sheets = initSheets_();
+
+    if (action === "addBelanja") {
+      const items = Array.isArray(body.items) ? body.items : [body];
+      const added = [];
+
+      items.forEach(it => {
+        const row = [
+          it.tanggal || "",
+          it.bengkel || "",
+          it.item || "",
+          it.kategori || "Sparepart",
+          Number(it.harga || 0),
+          Number(it.km || 0),
+          it.kendaraan || "",
+          it.id_struk || ("STRUK-" + new Date().getTime())
+        ];
+        sheets.belanja.appendRow(row);
+        added.push(row);
+      });
+
+      return jsonResponse_({ ok: true, action: "addBelanja", count: added.length });
+    }
+
+    if (action === "addKendaraan") {
+      const k = body.kendaraan || body;
+      const row = [
+        k.plat || "",
+        k.merk || "",
+        k.tipe || "",
+        Number(k.tahun || 0),
+        Number(k.km || 0),
+        k.jenis || "Matic"
+      ];
+      sheets.kendaraan.appendRow(row);
+      return jsonResponse_({ ok: true, action: "addKendaraan" });
+    }
+
+    if (action === "updatePengingat") {
+      const p = body.pengingat || body;
+      const itemName = String(p.item || "").trim();
+      const kendaraanName = String(p.kendaraan || "").trim();
+      const intervalKm = Number(p.interval_km || 0);
+      const kmTerakhir = Number(p.km_terakhir || 0);
+
+      const lastRow = sheets.pengingat.getLastRow();
+      let updated = false;
+
+      if (lastRow > HEADER_ROW) {
+        const rows = sheets.pengingat.getRange(HEADER_ROW + 1, 1, lastRow - HEADER_ROW, 4).getValues();
+        for (let i = 0; i < rows.length; i++) {
+          const sameItem = String(rows[i][0]).trim().toLowerCase() === itemName.toLowerCase();
+          const sameVehicle = !kendaraanName || String(rows[i][3]).trim().toLowerCase() === kendaraanName.toLowerCase();
+          if (sameItem && sameVehicle) {
+            const targetRow = HEADER_ROW + 1 + i;
+            if (p.interval_km !== undefined) sheets.pengingat.getRange(targetRow, 2).setValue(intervalKm);
+            if (p.km_terakhir !== undefined) sheets.pengingat.getRange(targetRow, 3).setValue(kmTerakhir);
+            updated = true;
+            break;
+          }
+        }
+      }
+
+      if (!updated) {
+        sheets.pengingat.appendRow([itemName, intervalKm, kmTerakhir, kendaraanName]);
+      }
+
+      return jsonResponse_({ ok: true, action: "updatePengingat" });
+    }
+
+    return jsonResponse_({ ok: false, error: "Action POST tidak dikenali: " + action });
+  } catch (err) {
+    return jsonResponse_({ ok: false, error: err.message });
+  }
+}
+Klik Deploy → New deployment → pilih tipe Web app.
+
+Atur Execute as: Me dan Who has access: Anyone (atau akses sesuai kebutuhan), lalu klik Deploy dan salin Web app URL ([https://script.google.com/macros/s/.../exec](https://script.google.com/macros/s/.../exec)).
+
+3. Uji Coba Cepat di Web App MotoCare
+Buka aplikasi MotoCare lalu masuk ke menu Hubungkan Sheet (atau ikon pengaturan di header), tempelkan URL Web App tadi, dan klik Tes Koneksi.
+
+Di tab Kendaraanku, tambahkan kendaraan kamu (misalnya motor matic/Vario 160 beserta KM saat ini) agar hitung mundur servis dan rekomendasi interval aktif.
+
+Di tab Belanja (atau tombol Foto Struk AI), coba alur input struk—baik memakai contoh struk maupun foto struk asli dengan Gemini API Key—edit item/harga/KM bila perlu, lalu simpan dan cek apakah data masuk ke tab Belanja, memengaruhi Bengkel Murah, serta memperbarui Pengingat.
+
+Apakah sebelumnya kamu sudah sempat menyimpan file atau catatan proyek MotoCare lain di Google Drive atau chat lain yang ingin kita sambungkan ke alur ini?
+
+Buka & Siapkan Spreadsheet "MotoCare DB"
+Spreadsheet MotoCare DB sudah dibuat di Google Drive kamu. Pastikan ada 4 tab dengan header persis di baris ke-4 (baris 1–3 bisa dikosongkan atau dipakai untuk judul/catatan):
+
+Kendaraan: plat | merk | tipe | tahun | km | jenis
+Belanja: tanggal | bengkel | item | kategori | harga | km | kendaraan | id_struk
+Pengingat: item | interval_km | km_terakhir | kendaraan
+Setting: key | value
+buatkan ini
+
+Spreadsheet MotoCare DB sudah selesai disiapkan sesuai struktur yang kamu minta:
+
+
+Rincian yang sudah dibuat di dalamnya:
+
+4 tab utama (tab bawaan Sheet1 sudah diganti/dibersihkan):
+
+Kendaraan — header baris ke-4: plat | merk | tipe | tahun | km | jenis
+
+Belanja — header baris ke-4: tanggal | bengkel | item | kategori | harga | km | kendaraan | id_struk (dibiarkan kosong tanpa data dummy, siap menerima struk asli)
+
+Pengingat — header baris ke-4: item | interval_km | km_terakhir | kendaraan
+
+Setting — header baris ke-4: key | value
+
+Baris 1–4 dibekukan (frozen) dengan judul di baris 1, catatan agar tidak mengubah header di baris 2, baris 3 kosong sebagai pemisah, serta format angka/tanggal/mata uang yang sudah disesuaikan.
+
+Langkah selanjutnya, kamu tinggal membuka spreadsheet tersebut, masuk ke Ekstensi → Apps Script, tempel kode Code.gs yang tadi sudah diberikan, lalu Deploy sebagai Web App. Mau lanjut saya bantu cek atau ada bagian lain yang ingin ditambahkan?
+
+terus bagaimana?
+
+Bagus, deployment Apps Script-nya sudah berhasil!
+
+Langkah selanjutnya dari layar itu:
+
+Salin URL Web app (yang berada di bawah bagian Web app → URL, berakhiran /exec), bukan Deployment ID yang di atas. Klik tombol Copy yang kedua (di bawah tautan [https://script.google.com/macros/s/](https://script.google.com/macros/s/)...).   
+image_3823e5.png
+
+Klik tombol Done untuk menutup jendela tersebut.   
+image_3823e5.png
+
+Buka aplikasi MotoCare (index.html), lalu masuk ke menu Hubungkan Sheet (lewat ikon pengaturan di header atau di tab Kendaraanku).
+
+Tempel (paste) URL Web app tadi ke kolom input URL, lalu klik Tes Koneksi.
+
+Jika statusnya sudah Terhubung, silakan lanjut tambahkan kendaraan di tab Kendaraanku dan mulai coba Foto Struk AI (atau mode demo Coba Contoh Struk) untuk melihat datanya masuk ke spreadsheet MotoCare DB.
+
+Kalau saat klik Tes Koneksi muncul pesan gagal/error, beri tahu ya supaya saya bantu cek.
+
+nomer 3 ada dimana?
+
+Saya akan melengkapi dan merapikan file index.html untuk MotoCare agar seluruh fitur interaktif, tata letak dark navy + orange (max-width 430px), alur Foto Struk + Gemini AI, perbandingan harga bengkel murni dari struk asli, pengingat & rekomendasi servis, manajemen kendaraan, serta integrasi Google Sheet via Apps Script berjalan mulus.
+
+MotoCare — Catatan Servis & Belanja Kendaraan
+
+
+
+Aplikasi MotoCare sudah lengkap dan siap digunakan langsung di editor/preview dengan penyimpanan lokal (localStorage) dan sinkronisasi opsional ke Google Sheet MotoCare DB melalui Google Apps Script.
+
+Untuk pertanyaan kamu sebelumnya tentang "nomer 3 ada dimana?":
+
+Jika yang dimaksud adalah langkah ke-3 saat menghubungkan Google Sheet, kamu berada di tab browser Apps Script (yang terbuka dari menu Ekstensi → Apps Script di spreadsheet MotoCare DB). Setelah menyalin Web app URL (.../exec) dan klik Done, kembali ke tab/halaman MotoCare lalu buka menu Hubungkan Sheet (ikon gerigi di pojok kanan atas header atau tombol Hubungkan Sheet di tab Kendaraanku), tempel URL tersebut, dan klik Tes Koneksi.
+
+Jika yang dimaksud adalah fitur/bagian ke-3 di aplikasi, yaitu Foto Struk + Gemini AI, tombolnya ada di tombol orange besar Foto Struk AI di halaman Beranda, ikon kamera di Header, atau tombol + Foto Struk AI di tab Belanja (tersedia juga tombol Coba Contoh Struk untuk simulasi cepat).
+
+maksudnya tes buka di hpnya
+
+Untuk membuka dan mengetes MotoCare di HP, kamu perlu menaruh file index.html di tempat yang bisa diakses browser HP (karena file yang dibuat di kanvas chat tidak otomatis menjadi link publik di HP).
+
+Berikut cara paling praktis untuk mengetesnya di HP:
+
+1
+Simpan kode aplikasi menjadi file index.html
+Di laptop atau HP
+Salin kode lengkap MotoCare yang sudah dibuatkan sebelumnya ke editor teks (seperti Notepad, VS Code, atau editor file di HP), lalu simpan dengan nama index.html.
+Verification: File tersimpan dengan ekstensi .html (bukan .html.txt).
+
+2
+Host file agar punya URL yang bisa dibuka di HP
+Pilih salah satu cara
+Karena browser HP tidak bisa membaca file lokal dari sesi chat ini secara langsung, pilih salah satu opsi cepat berikut:
+
+Paling cepat (tanpa setup akun baru): Upload file index.html ke layanan hosting statis gratis seperti GitHub Pages, Netlify Drop, atau Vercel, lalu buka link URL-nya di Chrome/Safari HP.
+
+Jaringan lokal (satu Wi-Fi): Jika memakai laptop di jaringan Wi-Fi yang sama dengan HP, jalankan server lokal (misalnya python -m http.server 8000 di folder file index.html), cek IP lokal laptop, lalu buka http://<IP-LAPTOP>:8000 di browser HP.
+Verification: Halaman MotoCare terbuka dalam tampilan mobile dark navy + orange dengan bottom navigation 5 menu (Beranda, Belanja, Bengkel Murah, Pengingat, Kendaraanku).
+
+3
+Hubungkan ke Google Sheet MotoCare DB
+Di HP atau laptop
+Di dalam MotoCare, buka menu Hubungkan Sheet (ikon pengaturan di header atau tombol di Kendaraanku), tempelkan Web app URL (.../exec) dari deployment Apps Script MotoCare DB, lalu tekan Tes Koneksi.
+Verification: Status koneksi berubah menjadi Terhubung dan data awal dari spreadsheet MotoCare DB berhasil dimuat tanpa error.
+
+4
+Tes alur utama di layar HP
+Kendaraan, Struk, dan Pengingat
+Buka tab Kendaraanku dan tambahkan kendaraan (misalnya motor matic beserta KM saat ini).
+
+Tekan tombol Foto Struk AI -> coba Coba Contoh Struk (atau foto struk asli + isi Gemini API Key), edit item/KM jika perlu, lalu simpan.
+
+Cek tab Belanja (struk tercatat), Bengkel Murah (dihitung dari struk asli), dan Pengingat (hitung mundur KM / tombol Sudah Ganti).
+Verification: Item belanja muncul di daftar dan spreadsheet MotoCare DB, serta perbandingan harga dan pengingat KM ikut terbarui.
+
+Want me to guide hosting index.html on Netlify Drop or GitHub Pages?
+
+Yes
+github pages
+
+Berikut langkah-langkah lengkap untuk meng-host file index.html aplikasi MotoCare di GitHub Pages agar bisa langsung dibuka lewat browser HP:
+
+Buat Repository Baru di GitHub
+
+Buka github.com lalu login (atau daftar akun gratis jika belum punya).
+
+Klik ikon + di pojok kanan atas → pilih New repository.
+
+Isi Repository name, misalnya motocare.
+
+Pastikan opsi visibilitas dipilih Public (syarat agar GitHub Pages gratis bisa aktif).
+
+Klik tombol Create repository.
+
+Upload File index.html
+
+Di halaman repository motocare yang baru dibuat, klik tautan uploading an existing file (atau klik tombol Add file → Upload files).
+
+Seret atau pilih file index.html milik MotoCare dari laptop/HP kamu.
+
+Pastikan nama filenya persis index.html (huruf kecil semua, bukan MotoCare.html atau index.html.txt).
+
+Scroll ke bawah, lalu klik tombol hijau Commit changes.
+
+Aktifkan GitHub Pages
+
+Di dalam repository tersebut, klik tab Settings (ikon gerigi di bagian atas).
+
+Di menu samping kiri, klik Pages.
+
+Pada bagian Build and deployment → Branch, ubah dropdown None menjadi main (biarkan folder tetap / (root)).
+
+Klik tombol Save.
+
+Buka Link MotoCare di HP
+
+Tunggu sekitar 1–2 menit, lalu refresh halaman Settings → Pages.
+
+Di bagian atas akan muncul kotak hijau bertuliskan "Your site is live at..." beserta URL-nya:
+https://<username-github-kamu>.github.io/motocare/
+
+Buka URL tersebut di Chrome/Safari HP. (Tips: kamu juga bisa pilih menu Add to Home screen / Tambahkan ke Layar Utama di browser HP agar tampil seperti aplikasi native).
+
+Hubungkan ke Google Sheet MotoCare DB
+
+Setelah aplikasi terbuka di HP, ketuk ikon pengaturan / menu Hubungkan Sheet.
+
+Tempel Web app URL (.../exec) dari deployment Apps Script MotoCare DB, lalu klik Tes Koneksi.
+
+Kalau ada langkah yang mentok (misalnya saat upload file atau saat tes koneksi di HP), kabari saja ya!
+
+Keren, repository MotorCare (Public, bahasa HTML) sudah berhasil dibuat dan di-update di akun GitHub novalupnvj-cell!   
+image_39017c.png
+
+Perhatikan penulisan nama repository-nya memakai huruf kapital MotorCare (bukan motocare), jadi alamat GitHub Pages-nya nanti akan mengikuti nama tersebut. Langkah berikutnya:
+
+Klik MotorCare pada daftar repository, lalu pastikan file utamanya bernama index.html di folder root (bukan di dalam subfolder). Jika belum ada atau masih nama lain, klik Add file → Upload files, pilih index.html, lalu Commit changes.   
+image_39017c.png
+
+Aktifkan GitHub Pages dari dalam repository MotorCare:
+
+Masuk ke tab Settings → menu Pages di sidebar kiri.
+
+Di bagian Build and deployment → Branch, pilih main dan folder / (root), lalu klik Save.
+
+Buka di HP:
+
+Tunggu sekitar 1–2 menit lalu refresh halaman Settings → Pages sampai muncul link live:
+[https://novalupnvj-cell.github.io/MotorCare/](https://novalupnvj-cell.github.io/MotorCare/)
+
+Buka URL tersebut di browser HP kamu, lalu hubungkan ke Google Sheet MotoCare DB lewat menu Hubungkan Sheet memakai Web App URL (.../exec) dari Apps Script.
+
+Sudah ada file index.html di dalam repository MotorCare, atau baru mau diupload?
+
+Ketemu masalahnya! Di screenshot itu nama filenya tertulis index.html.html (dobel .html), jadi GitHub Pages belum bisa membacanya sebagai halaman utama.   
+image_390828.png
+
+Cara memperbaikinya gampang:
+
+Klik file index.html.html di daftar tersebut.   
+image_390828.png
+
+Klik ikon pensil (Edit this file) di pojok kanan atas tampilan file.
+
+Di kolom nama file paling atas, ubah index.html.html menjadi index.html (hapus satu .html).
+
+Klik tombol hijau Commit changes… → konfirmasi Commit changes.
+(Opsional: file motocare_catatan_servis_belanja_kendaraan.html boleh dibiarkan atau dihapus agar rapi).   
+image_390828.png
+
+Setelah itu, pastikan di Settings → Pages → Branch sudah diset ke main dan / (root) lalu Save. Tunggu 1–2 menit, lalu buka:
+[https://novalupnvj-cell.github.io/MotorCare/](https://novalupnvj-cell.github.io/MotorCare/) di browser HP kamu!
+
+Halaman 404 "There isn't a GitHub Pages site here" muncul karena situs GitHub Pages belum aktif atau proses build awalnya masih berjalan.   
+image_391b24.png
+
+Cek dan lakukan langkah ini agar halaman 404 tersebut hilang:
+
+Pastikan file index.html sudah ada di root repository
+
+Buka repository MotorCare di akun novalupnvj-cell.   
+image_39017c.png
++ 1
+
+Pastikan nama filenya index.html (bukan index.html.html).   
+image_390828.png
+
+Aktifkan / cek status di menu Pages
+
+Klik tab Settings pada repository MotorCare.   
+image_39017c.png
++ 1
+
+Pilih Pages di menu sebelah kiri.
+
+Di bawah Build and deployment → Branch, pastikan sudah dipilih main dan / (root), lalu klik Save (jika sebelumnya sudah dipilih, coba klik Save lagi atau cek tab Actions untuk melihat apakah workflow pages-build-deployment sudah selesai bercentang hijau).
+
+Buka ulang URL di HP
+
+Setelah status build selesai (biasanya 1–2 menit), buka [https://novalupnvj-cell.github.io/MotorCare/](https://novalupnvj-cell.github.io/MotorCare/) di browser HP.
+
+Jika sebelumnya sempat membuka URL yang sama dan masih muncul 404, lakukan refresh paksa / tutup tab lalu buka ulang (atau coba buka di tab samaran / Incognito) agar cache browser lama tidak terbawa.
+
+Kalau di halaman Settings → Pages atau tab Actions ada pesan tertentu, kirim saja screenshot-nya ke sini agar bisa langsung dicek.
+
+Di screenshot itu kamu sedang berada di halaman Settings → General (bagian atas: Repository name & Default branch). Menu Pages berada di sidebar sebelah kiri (sedikit ke bawah, di bagian Code and automation / Pages).   
+image_391f23.png
+
+Langkah cepat untuk mengaktifkan GitHub Pages dari tampilan ini:
+
+Cari dan klik menu Pages di sidebar sebelah kiri (scroll ke bawah pada menu kiri sampai ketemu Pages).   
+image_391f23.png
+
+Di halaman Pages, pada bagian Build and deployment → Branch:
+
+Pilih branch main dan folder / (root).
+
+Klik Save.
+
+Tunggu 1–2 menit hingga proses build selesai, lalu buka link berikut di browser HP kamu:
+[https://novalupnvj-cell.github.io/MotorCare/](https://novalupnvj-cell.github.io/MotorCare/)   
+image_39017c.png
+
+(Catatan: pastikan di halaman utama repository MotorCare file utamanya bernama index.html, bukan index.html.html, agar langsung terbuka tanpa 404.)   
+image_390828.png
++ 1
+
+Kalau setelah scroll sidebar kiri menu Pages tidak terlihat atau muncul keterangan khusus, kirim screenshot halaman Pages-nya ke sini ya!
+
+Mantap, file index.html di repository MotorCare sudah rapi dan sesuai (Rename index.html.html to index.html 6 menit lalu).   
+image_3922c7.png
+
+Sekarang tinggal memastikan GitHub Pages aktif dan membuka aplikasinya di HP:
+
+Klik tab Settings di bagian atas repository MotorCare.   
+image_3922c7.png
+
+Di sidebar kiri, klik Pages.
+
+Pada bagian Build and deployment → Branch, pastikan sudah dipilih main dan / (root), lalu klik Save (jika sebelumnya sudah dipilih, cek juga tab Actions di atas untuk memastikan proses build/deploy sudah selesai bercentang hijau).
+
+Buka tautan ini di browser HP kamu:
+[https://novalupnvj-cell.github.io/MotorCare/](https://novalupnvj-cell.github.io/MotorCare/)   
+image_39017c.png
++ 1
+
+Setelah MotoCare terbuka di HP, buka menu Hubungkan Sheet, tempel Web app URL (.../exec) dari Apps Script MotoCare DB, lalu klik Tes Koneksi.
+
+Setelah link-nya terbuka di HP, bagian mana dulu yang mau kamu coba—tambah kendaraan, tes Foto Struk AI / Coba Contoh Struk, atau cek Tes Koneksi ke MotoCare DB?
+
+mana ini
+
+Di screenshot tersebut, kamu sedang berada di halaman utama (Code) repository MotorCare (novalupnvj-cell/MotorCare), dan file index.html sudah ada di sana (file ganda sebelumnya sudah bersih).   
+image_397ce4.png
+
+Karena halaman Code tidak menampilkan link GitHub Pages secara langsung, kamu bisa mengecek atau mengaktifkannya dari tab Settings atau Actions:
+
+Cek proses build / deploy di tab Actions (di menu atas, sebelah Pull requests):   
+image_397ce4.png
+
+Pastikan workflow pages build and deployment sudah berstatus centang hijau (selesai). Jika masih kuning/berjalan, tunggu sebentar lalu refresh.
+
+Aktifkan / ambil link di Settings → Pages:
+
+Klik Settings (ikon gerigi di pojok kanan atas bar menu).   
+image_397ce4.png
+
+Di menu kiri, klik Pages.
+
+Di bagian Build and deployment → Branch, pilih main dan / (root), lalu klik Save (jika sudah pernah dipilih, klik Save sekali lagi untuk memicu build ulang bila diperlukan).
+
+Setelah build selesai, di bagian atas halaman Pages akan muncul tautan aktifnya:
+[https://novalupnvj-cell.github.io/MotorCare/](https://novalupnvj-cell.github.io/MotorCare/)   
+image_39017c.png
++ 1
+
+Buka tautan tersebut di browser HP kamu, lalu hubungkan ke MotoCare DB lewat menu Hubungkan Sheet. Kalau di halaman Settings → Pages atau Actions muncul tampilan/pesan tertentu, kirim screenshot-nya saja ke sini ya!
+
+Di screenshot ini masih tampil halaman utama (Code) repository MotorCare dengan file index.html. Untuk melihat status publikasi dan mendapatkan tautan live-nya, langkahnya seperti ini:   
+image_399749.png
+
+Klik tab Settings (ikon gerigi di bar menu paling atas, sebelah kanan Insights).   
+image_399749.png
+
+Di sidebar kiri, klik Pages.
+
+Pada bagian Build and deployment → Branch, pastikan sudah dipilih main dan / (root), lalu klik Save (atau klik Save ulang jika sebelumnya sudah dipilih).
+
+Kamu juga bisa mengecek tab Actions (sebelah Pull requests) untuk memastikan proses build GitHub Pages sudah selesai bercentang hijau.   
+image_399749.png
+
+Setelah build selesai, buka tautan ini di browser HP kamu:
+[https://novalupnvj-cell.github.io/MotorCare/](https://novalupnvj-cell.github.io/MotorCare/)
+
+Jika di halaman Settings → Pages muncul keterangan atau error tertentu, kirim screenshot halaman Pages-nya ke sini agar bisa langsung dicek ya.
+
+udah bisa di buka dihp selanjutnya mau tes poto struk
+
+Mantap! Sekarang saatnya tes fitur Foto Struk + Gemini AI langsung dari HP.
+
+1. Siapkan Gemini API Key (Jika Pakai Foto Struk Asli)
+Jika belum punya API key, buat di Google AI Studio (aistudio.google.com) menggunakan akun Google kamu, lalu salin API key-nya.
+
+(Catatan: kalau mau tes alur edit → simpan → masuk ke MotoCare DB dulu tanpa API key, kamu bisa pakai tombol Coba Contoh Struk di dalam fitur foto struk).
+
+2. Langkah Tes Foto Struk di HP
+Buka MotoCare di browser HP ([https://novalupnvj-cell.github.io/MotorCare/](https://novalupnvj-cell.github.io/MotorCare/)), lalu pastikan kendaraan kamu sudah ada di tab Kendaraanku (dan odometer KM-nya sesuai).
+
+Buka fitur Foto Struk AI lewat tombol orange Foto Struk AI di halaman Beranda atau tombol + Foto Struk AI di tab Belanja.
+
+Masukkan API Key & Ambil Foto:
+
+Tempelkan Gemini API Key ke kolom yang tersedia (tersimpan di browser lokal kamu).
+
+Tap area upload/kamera lalu pilih Ambil Foto / Kamera (atau pilih file gambar struk dari galeri). Pastikan pencahayaan cukup terang, seluruh baris item dan total terlihat, meski struk agak miring, pudar, atau tulisan tangan.
+
+Proses dengan Gemini AI:
+
+Tap tombol proses AI dan tunggu hasil pembacaan JSON muncul (bengkel, tanggal, daftar item dengan nama, harga, dan normalisasi kategori Oli/Sparepart/Jasa/Aksesoris, misalnya 'oli mpx' → 'Oli MPX2').
+
+Periksa, Edit, Isi KM, lalu Simpan:
+
+Cek ulang nama item, harga, dan kategori—edit bila ada angka/teks yang kurang pas, lalu isi KM saat servis dan pilih Kendaraan.
+
+Tap Simpan ke Belanja.
+
+3. Cek Hasilnya di Aplikasi & Spreadsheet "MotoCare DB"
+Tab Belanja: Transaksi baru muncul dan bisa difilter per kendaraan, kategori, bulan, atau dicari.
+
+Tab Bengkel Murah: Harga item dihitung ulang murni dari struk asli di tab Belanja (termurah, tertinggi, rata-rata, jumlah transaksi, tanggal terakhir, badge PALING MURAH, serta selisih lebih mahal/hemat).
+
+Tab Pengingat: Jika ada item kategori Oli (atau item terkait), hitung mundur KM ikut diperbarui.
+
+Spreadsheet MotoCare DB: Jika Hubungkan Sheet sudah Terhubung, baris baru otomatis masuk ke tab Belanja mulai baris ke-5 (di bawah header baris ke-4).
+
+Kalau saat memproses foto struk atau menyimpan ke sheet muncul pesan error atau hasil pembacaannya kurang pas, beri tahu saja ya supaya kita cek penyebabnya!
+
+Kamu adalah tukang bangun / builder. Otak dan aturan produknya sudah ditentukan, tugas kamu HANYA membangun sesuai spek di bawah ini. Jangan mengubah konsep, jangan menambah dummy, jangan bertanya balik kalau speknya sudah jelas. Kerjakan sampai jadi file yang bisa langsung dipakai.
+
+
+
+=== PRODUK ===
+
+Nama: MotoCare
+
+POV: CUSTOMER / pemilik kendaraan. BUKAN bengkel, bukan admin bengkel.
+
+Tujuan: pemilik tahu catatan belanja servisnya, bengkel mana yang paling murah dari struk aslinya, dan kapan harus servis / ganti oli / ganti sparepart.
+
+Warna: orange + dark navy. Mobile first, max-width 430px, navigasi bawah: Beranda, Belanja, Bengkel Murah, Pengingat, Kendaraanku.
+
+Hosting: web statis 1 file index.html di GitHub Pages. Bisa pakai domain sendiri nanti, jadi jangan hardcode alamat github.io.
+
+
+
+=== DATABASE: GOOGLE SHEET ===
+
+Nama Sheet: MotoCare DB
+
+4 tab: Kendaraan, Belanja, Pengingat, Setting
+
+HEADER DI BARIS KE-4, data mulai baris ke-5. Ini wajib, jangan baris 1.
+
+Kendaraan: plat|merk|tipe|tahun|km|jenis
+
+Belanja: tanggal|bengkel|item|kategori|harga|km|kendaraan|id_struk
+
+Pengingat: item|interval_km|km_terakhir|kendaraan
+
+Setting: key|value
+
+
+
+=== APPS SCRIPT (Code.gs) ===
+
+Buatkan Code.gs lengkap:
+
+doGet: return JSON {ok:true, status:"ok", data:{kendaraan:[], belanja:[], pengingat:[], setting:[]}}
+Baca header baris 4, data dari baris 5.
+
+doPost action:
+addKendaraan: upsert berdasarkan plat
+deleteKendaraan: hapus baris di tab Kendaraan berdasarkan plat, hapus juga Pengingat kendaraan itu. Riwayat Belanja JANGAN dihapus.
+addBelanja: terima rows/items, append semua ke tab Belanja
+updatePengingat: upsert berdasarkan item + kendaraan
+Semua respons JSON pakai ContentService.
+
+
+Di index.html, tes koneksi WAJIB menerima ok===true ATAU status==="ok". Jangan hanya salah satu.
+
+URL /exec disimpan di localStorage. POST pakai mode no-cors, Content-Type text/plain, body JSON.
+
+
+
+=== KENDARAANKU ===
+
+Hubungkan Google Sheet: input URL /exec, tombol Simpan & Tes Koneksi, status Terhubung / Belum Terhubung
+Tambah Kendaraan dari aplikasi: plat, merk, tipe, tahun, km, jenis (Matic/Bebek/Sport/Mobil), simpan ke Sheet
+Daftar kendaraan dibaca dari Sheet, bukan dummy
+Tiap kendaraan ada tombol HAPUS KENDARAAN, pakai confirm dulu, hapus dari aplikasi DAN Sheet
+Tiap kendaraan ada tombol Terapkan Pengingat Official
+
+
+=== FOTO STRUK + GEMINI ===
+
+User langsung FOTO struk, BUKAN scan, bukan OCR manual.
+Yang membaca adalah Gemini AI.
+Model WAJIB: gemini-3.5-flash-lite
+JANGAN pakai gemini-2.5-flash, sudah tidak bisa untuk user baru.
+
+Endpoint: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=API_KEY
+
+Tombol "Hubungkan Gemini Saya" membuka https://aistudio.google.com/apikey
+Tiap orang bikin API Key pakai akun Google masing-masing di HP masing-masing, paste sekali, simpan di localStorage HP itu. Jangan simpan API Key ke Sheet, jangan hardcode API Key.
+
+Hasil baca struk: bengkel, tanggal, items [{nama, harga, kategori: Oli/Sparepart/Jasa/Aksesoris}]
+Tampilkan untuk dicek/diedit user dulu, baru tombol Simpan ke Sheet.
+
+Error dari Gemini tampilkan apa adanya ke user, jangan ditelan.
+
+
+=== BENGKEL TERMURAH ===
+
+Hanya dari struk asli di tab Belanja. DILARANG dummy, dilarang katalog harga, dilarang mengarang harga bengkel.
+
+Kelompokkan per item, tampilkan yang paling murah + nama bengkel + harga + berapa struk buktinya.
+
+Kalau belum ada struk: tampilkan "Belum ada struk, foto dulu".
+
+
+
+=== PENGINGAT: WAJIB REKOMENDASI OFFICIAL ===
+
+Interval DIKUNCI dari rekomendasi official jenis kendaraan. User TIDAK BOLEH isi interval bebas.
+
+Matic: Oli Mesin 4000, Oli Gardan 8000, Servis CVT 8000, Busi 8000, Filter Udara 16000, V-Belt 24000, Kampas Rem cek 4000
+
+Bebek: Oli Mesin 4000, Busi 8000, Filter Udara 16000, Rantai & Gear cek 4000, Kampas Rem cek 4000
+
+Sport: Oli Mesin 4000, Busi 8000, Filter Udara 16000, Rantai & Gear cek 4000, Air Radiator 12000, Kampas Rem cek 4000
+
+Mobil: Oli Mesin 10000, Filter Oli 10000, Busi 20000, Filter Udara 20000, Minyak Rem 20000, Kampas Rem cek 10000
+
+Semua dalam KM. Jenis kendaraan menentukan tabelnya otomatis.
+
+
+
+=== OUTPUT YANG HARUS KAMU KASIH ===
+
+index.html lengkap 1 file, siap upload GitHub
+Code.gs lengkap, siap paste ke Apps Script
+Cara pasang singkat: Sheet, Apps Script, Deploy Web App (Execute as Me, Anyone), GitHub Pages, tes koneksi, hubungkan Gemini, foto struk
+Jangan kasih potongan kode setengah. Kasih file utuh.
+
+Kalau ada yang bentrok dengan spek ini, spek ini yang menang.
+
+File index.html sudah siap dipakai.
+
+HTML icon
+index
+ HTML 
+1. Kode Lengkap Code.gs (Siap Paste ke Apps Script)
+JavaScript
+const HEADER_ROW = 4;
+
+const SCHEMAS = {
+  Kendaraan: ["plat", "merk", "tipe", "tahun", "km", "jenis"],
+  Belanja: ["tanggal", "bengkel", "item", "kategori", "harga", "km", "kendaraan", "id_struk"],
+  Pengingat: ["item", "interval_km", "km_terakhir", "kendaraan"],
+  Setting: ["key", "value"]
+};
+
+function getOrCreateSheet_(ss, name) {
+  const headers = SCHEMAS[name];
+  let sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+  }
+  const headerRange = sh.getRange(HEADER_ROW, 1, 1, headers.length);
+  const current = headerRange.getValues()[0];
+  const isEmpty = current.every(v => v === "" || v === null);
+  if (isEmpty) {
+    headerRange.setValues([headers]);
+  }
+  return sh;
+}
+
+function initAllSheets_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  return {
+    Kendaraan: getOrCreateSheet_(ss, "Kendaraan"),
+    Belanja: getOrCreateSheet_(ss, "Belanja"),
+    Pengingat: getOrCreateSheet_(ss, "Pengingat"),
+    Setting: getOrCreateSheet_(ss, "Setting")
+  };
+}
+
+function readRecords_(sheet, headers) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow <= HEADER_ROW) return [];
+  const values = sheet.getRange(HEADER_ROW + 1, 1, lastRow - HEADER_ROW, headers.length).getValues();
+  return values
+    .filter(row => row.some(cell => cell !== "" && cell !== null))
+    .map(row => {
+      const obj = {};
+      headers.forEach((h, i) => {
+        let val = row[i];
+        if (val instanceof Date) {
+          val = Utilities.formatDate(val, Session.getScriptTimeZone() || "Asia/Jakarta", "yyyy-MM-dd");
+        }
+        obj[h] = val;
+      });
+      return obj;
+    });
+}
+
+function jsonOut_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function normalizeStr_(s) {
+  return String(s || "").trim().toLowerCase();
+}
+
+function normalizePlat_(s) {
+  return String(s || "").trim().toUpperCase().replace(/\s+/g, " ");
+}
+
+function doGet(e) {
+  try {
+    const sheets = initAllSheets_();
+    return jsonOut_({
+      ok: true,
+      status: "ok",
+      data: {
+        kendaraan: readRecords_(sheets.Kendaraan, SCHEMAS.Kendaraan),
+        belanja: readRecords_(sheets.Belanja, SCHEMAS.Belanja),
+        pengingat: readRecords_(sheets.Pengingat, SCHEMAS.Pengingat),
+        setting: readRecords_(sheets.Setting, SCHEMAS.Setting)
+      }
+    });
+  } catch (err) {
+    return jsonOut_({
+      ok: false,
+      status: "error",
+      error: err && err.message ? err.message : String(err)
+    });
+  }
+}
+
+function doPost(e) {
+  try {
+    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : "{}";
+    const body = JSON.parse(raw);
+    const action = String(body.action || "").trim();
+    const sheets = initAllSheets_();
+
+    // 1. addKendaraan: upsert berdasarkan plat
+    if (action === "addKendaraan") {
+      const k = body.kendaraan || body.data || body;
+      const plat = normalizePlat_(k.plat);
+      if (!plat) return jsonOut_({ ok: false, status: "error", error: "Plat wajib diisi" });
+
+      const rowValues = [
+        plat,
+        String(k.merk || "").trim(),
+        String(k.tipe || "").trim(),
+        Number(k.tahun || 0) || "",
+        Number(k.km || 0),
+        String(k.jenis || "Matic").trim()
+      ];
+
+      const sh = sheets.Kendaraan;
+      const lastRow = sh.getLastRow();
+      let foundRow = -1;
+      if (lastRow > HEADER_ROW) {
+        const platCol = sh.getRange(HEADER_ROW + 1, 1, lastRow - HEADER_ROW, 1).getValues();
+        for (let i = 0; i < platCol.length; i++) {
+          if (normalizePlat_(platCol[i][0]) === plat) {
+            foundRow = HEADER_ROW + 1 + i;
+            break;
+          }
+        }
+      }
+
+      if (foundRow > -1) {
+        sh.getRange(foundRow, 1, 1, SCHEMAS.Kendaraan.length).setValues([rowValues]);
+      } else {
+        sh.appendRow(rowValues);
+      }
+
+      return jsonOut_({ ok: true, status: "ok", action: "addKendaraan", plat: plat, updated: foundRow > -1 });
+    }
+
+    // 2. deleteKendaraan: hapus baris Kendaraan berdasarkan plat + hapus Pengingat kendaraan itu.
+    //    Riwayat Belanja JANGAN dihapus.
+    if (action === "deleteKendaraan") {
+      const plat = normalizePlat_(body.plat || (body.data && body.data.plat) || "");
+      if (!plat) return jsonOut_({ ok: false, status: "error", error: "Plat wajib diisi" });
+
+      const shK = sheets.Kendaraan;
+      let deletedKendaraan = 0;
+      const lastK = shK.getLastRow();
+      if (lastK > HEADER_ROW) {
+        const valsK = shK.getRange(HEADER_ROW + 1, 1, lastK - HEADER_ROW, 1).getValues();
+        for (let i = valsK.length - 1; i >= 0; i--) {
+          if (normalizePlat_(valsK[i][0]) === plat) {
+            shK.deleteRow(HEADER_ROW + 1 + i);
+            deletedKendaraan++;
+          }
+        }
+      }
+
+      const shP = sheets.Pengingat;
+      let deletedPengingat = 0;
+      const lastP = shP.getLastRow();
+      if (lastP > HEADER_ROW) {
+        const valsP = shP.getRange(HEADER_ROW + 1, 4, lastP - HEADER_ROW, 1).getValues();
+        for (let i = valsP.length - 1; i >= 0; i--) {
+          const valVeh = String(valsP[i][0] || "");
+          if (normalizePlat_(valVeh) === plat || valVeh.toUpperCase().indexOf(plat) !== -1) {
+            shP.deleteRow(HEADER_ROW + 1 + i);
+            deletedPengingat++;
+          }
+        }
+      }
+
+      return jsonOut_({
+        ok: true,
+        status: "ok",
+        action: "deleteKendaraan",
+        plat: plat,
+        deletedKendaraan: deletedKendaraan,
+        deletedPengingat: deletedPengingat
+      });
+    }
+
+    // 3. addBelanja: terima rows/items, append semua ke tab Belanja
+    if (action === "addBelanja") {
+      const list = Array.isArray(body.rows) ? body.rows
+        : Array.isArray(body.items) ? body.items
+        : [body];
+
+      const shB = sheets.Belanja;
+      const added = [];
+
+      list.forEach(it => {
+        if (!it || (!it.item && !it.nama)) return;
+        const rowValues = [
+          String(it.tanggal || "").trim(),
+          String(it.bengkel || "").trim(),
+          String(it.item || it.nama || "").trim(),
+          String(it.kategori || "Sparepart").trim(),
+          Number(it.harga || 0),
+          Number(it.km || 0),
+          String(it.kendaraan || "").trim(),
+          String(it.id_struk || ("STRUK-" + new Date().getTime())).trim()
+        ];
+        shB.appendRow(rowValues);
+        added.push(rowValues);
+      });
+
+      return jsonOut_({ ok: true, status: "ok", action: "addBelanja", count: added.length });
+    }
+
+    // 4. updatePengingat: upsert berdasarkan item + kendaraan (mendukung single atau array)
+    if (action === "updatePengingat") {
+      const list = Array.isArray(body.rows) ? body.rows
+        : Array.isArray(body.items) ? body.items
+        : [body.pengingat || body];
+
+      const shP = sheets.Pengingat;
+      let updatedCount = 0;
+      let insertedCount = 0;
+
+      list.forEach(p => {
+        const item = String(p.item || "").trim();
+        const kendaraan = normalizePlat_(p.kendaraan || "");
+        if (!item || !kendaraan) return;
+
+        const intervalKm = Number(p.interval_km || 0);
+        const kmTerakhir = Number(p.km_terakhir || 0);
+
+        const lastRow = shP.getLastRow();
+        let foundRow = -1;
+        if (lastRow > HEADER_ROW) {
+          const rows = shP.getRange(HEADER_ROW + 1, 1, lastRow - HEADER_ROW, 4).getValues();
+          for (let i = 0; i < rows.length; i++) {
+            if (normalizeStr_(rows[i][0]) === normalizeStr_(item) && normalizePlat_(rows[i][3]) === kendaraan) {
+              foundRow = HEADER_ROW + 1 + i;
+              break;
+            }
+          }
+        }
+
+        if (foundRow > -1) {
+          if (intervalKm > 0) shP.getRange(foundRow, 2).setValue(intervalKm);
+          if (p.km_terakhir !== undefined && p.km_terakhir !== "") shP.getRange(foundRow, 3).setValue(kmTerakhir);
+          updatedCount++;
+        } else {
+          shP.appendRow([item, intervalKm, kmTerakhir, kendaraan]);
+          insertedCount++;
+        }
+      });
+
+      return jsonOut_({
+        ok: true,
+        status: "ok",
+        action: "updatePengingat",
+        updated: updatedCount,
+        inserted: insertedCount
+      });
+    }
+
+    return jsonOut_({ ok: false, status: "error", error: "Action POST tidak dikenali: " + action });
+  } catch (err) {
+    return jsonOut_({
+      ok: false,
+      status: "error",
+      error: err && err.message ? err.message : String(err)
+    });
+  }
+}
+2. Cara Pasang Singkat
+Google Sheet (MotoCare DB)
+
+Pastikan ada 4 tab: Kendaraan, Belanja, Pengingat, Setting.
+
+Header wajib di baris ke-4, data mulai baris ke-5.
+
+Apps Script (Code.gs)
+
+Buka MotoCare DB → Ekstensi → Apps Script → hapus isi lama → paste kode Code.gs di atas → simpan.
+
+Deploy Web App
+
+Klik Deploy → New deployment → pilih tipe Web app.
+
+Atur Execute as: Me dan Who has access: Anyone → klik Deploy → salin Web app URL yang berakhiran /exec.
+
+GitHub Pages
+
+Upload file index.html di atas ke repository GitHub (pastikan nama filenya persis index.html).
+
+Masuk Settings → Pages → Branch: main / (root) → Save. Tunggu 1–2 menit lalu buka URL situs GitHub Pages kamu di HP.
+
+Tes Koneksi & Tambah Kendaraan
+
+Di aplikasi MotoCare → tab Kendaraanku → tempel URL /exec → klik Simpan & Tes Koneksi (menerima ok === true atau status === "ok").
+
+Tambahkan kendaraan → klik Terapkan Pengingat Official.
+
+Hubungkan Gemini
+
+Di tab Kendaraanku → klik Hubungkan Gemini Saya (membuka [https://aistudio.google.com/apikey](https://aistudio.google.com/apikey)), salin API Key milik akun Google HP tersebut, tempel lalu klik Simpan API Key di HP (tersimpan di localStorage, tidak masuk ke Sheet).
+
+Foto Struk
+
+Tap 📷 Foto Struk AI → foto struk → klik Baca Struk dengan Gemini AI (menggunakan model gemini-3.5-flash-lite).
+
+Cek/edit bengkel, tanggal, KM, dan daftar item → klik Simpan ke Sheet (Tab Belanja). Jika ada error dari Gemini, pesan error tampil apa adanya.
+
+
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+Processed and analyzed in code
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MotoCare</title>
-<style>
-*{box-sizing:border-box;font-family:system-ui,sans-serif}
-body{margin:0;background:#070C17;color:#F8FAFC}
-.wrap{max-width:430px;margin:auto;min-height:100dvh;background:#0B1221;padding-bottom:90px}
-header{position:sticky;top:0;background:#0B1221;border-bottom:1px solid #1E293B;padding:14px 16px;display:flex;justify-content:space-between}
-.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#F97316,#EA580C);display:flex;align-items:center;justify-content:center}
-.card{background:#131D33;border:1px solid #1E293B;border-radius:16px;padding:16px;margin:14px}
-.btn{background:linear-gradient(135deg,#F97316,#EA580C);color:#fff;border:0;padding:13px;border-radius:12px;font-weight:800;width:100%;margin-top:8px}
-.btn2{background:#1A2744;color:#FB923C;border:1px solid #F9731666;padding:10px;border-radius:12px;font-weight:700}
-input,select{width:100%;padding:12px;background:#0B1221;border:1px solid #1E293B;border-radius:10px;color:#fff;margin:6px 0 10px}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#0B1221;border-top:1px solid #1E293B;display:flex;justify-content:space-around;padding:10px 4px}
-nav button{background:none;border:0;color:#94A3B8;font-size:11px;font-weight:700}
-nav button.active{color:#FB923C}
-.page{display:none}.page.active{display:block}
-small{color:#94A3B8}.orange{color:#FB923C}
-.badge{background:#F9731626;color:#FB923C;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:700}
-.dot{width:8px;height:8px;border-radius:50%;background:#64748B;display:inline-block}.dot.on{background:#34D399}
-img{width:100%;border-radius:12px}
-</style></head><body><div class="wrap">
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B1221" />
+  <title>MotoCare — Catatan Servis & Bengkel Termurah</title>
+  <style>
+    :root {
+      --bg: #0B1221;
+      --surface: #131D33;
+      --surface-2: #1A2742;
+      --border: #243352;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --orange: #F97316;
+      --orange-hover: #EA580C;
+      --orange-soft: rgba(249, 115, 22, 0.14);
+      --green: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.15);
+      --yellow: #F59E0B;
+      --yellow-soft: rgba(245, 158, 11, 0.15);
+      --red: #EF4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --radius: 14px;
+    }
 
-<header>
-<div style="display:flex;gap:10px;align-items:center">
-<div class="logo">🏍️</div>
-<div><b>MotoCare</b> <span class="badge">ID</span><br>
-<small><span id="dot" class="dot"></span> <span id="statusText">Belum Terhubung</span></small></div>
-</div>
-<button class="btn2" onclick="show('garasi')">⚙️ Sheet</button>
-</header>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-<div class="card"><small>Kendaraan Aktif</small>
-<select id="activeVehicle" onchange="render()"></select>
-<div id="activeInfo"></div></div>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #060A13;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+    }
 
-<section id="beranda" class="page active">
-<div class="card"><button class="btn" onclick="show('belanja')">📸 Foto Struk Service</button></div>
-<div class="card"><small>Total Belanja dari Sheet</small><h2 class="orange" id="total">Rp0</h2></div>
-<div class="card"><b>Pengingat</b><div id="reminderList"></div></div>
-</section>
+    .app-shell {
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.65);
+    }
 
-<section id="belanja" class="page">
-<div class="card"><h2>Foto Struk + Gemini AI</h2>
-<small>Foto struknya, Gemini yang membaca. Hasilnya bisa diedit sebelum disimpan ke Sheet.</small>
-<input id="geminiKey" type="password" placeholder="Gemini API Key AIzaSy...">
-<input id="receiptFile" type="file" accept="image/*" capture="environment" onchange="previewReceipt(event)">
-<div id="preview"></div>
-<button class="btn" onclick="readReceipt()">🤖 Baca Struk Pakai Gemini</button>
-<p id="aiStatus"><small>Belum ada foto</small></p>
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 18, 33, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
 
-<label><small>Nama Bengkel</small></label>
-<input id="rBengkel" placeholder="Nama bengkel">
-<label><small>Tanggal</small></label>
-<input id="rTanggal" type="date">
-<label><small>KM Saat Service</small></label>
-<input id="rKm" type="number" placeholder="Contoh 2020">
-<div id="receiptItems"></div>
-<button class="btn2" style="width:100%" onclick="addItem()">+ Tambah Item</button>
-<button class="btn" onclick="saveReceipt()">💾 Simpan Struk ke Sheet</button>
-</div>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.3px;
+    }
 
-<div class="card"><h2>Catatan Belanja</h2><div id="belanjaList"></div></div>
-</section>
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #F97316, #EA580C);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      color: #fff;
+      font-weight: 900;
+    }
 
-<section id="bengkelPage" class="page">
-<div class="card"><h2>Bengkel Termurah</h2>
-<small>Hanya dari struk asli di Sheet.</small>
-<div id="termurah"></div></div>
-</section>
+    .brand span {
+      color: var(--orange);
+    }
 
-<section id="pengingat" class="page">
-<div class="card"><h2>Pengingat Service</h2><div id="reminderList2"></div></div>
-</section>
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-<section id="garasi" class="page">
-<div class="card"><h2>Hubungkan Google Sheet</h2>
-<p id="sheetResult"><small>Belum terhubung</small></p>
-<input id="sheetUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
-<button class="btn" onclick="connectSheet()">Simpan & Tes Koneksi</button>
-</div>
+    .status-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
 
-<div class="card"><h2>➕ Tambah Kendaraan</h2>
-<small>Disimpan langsung ke tab Kendaraan di Sheet.</small>
-<input id="vPlat" placeholder="Plat: B 4546 SEL">
-<input id="vMerk" placeholder="Merk">
-<input id="vTipe" placeholder="Tipe / Model">
-<input id="vTahun" type="number" placeholder="Tahun">
-<input id="vKm" type="number" placeholder="KM sekarang">
-<select id="vJenis">
-<option>Matic</option><option>Sport</option>
-<option>Bebek</option><option>Mobil</option>
-</select>
-<button class="btn" onclick="addVehicle()">💾 Simpan Kendaraan ke Sheet</button>
-<p id="vehicleStatus"></p>
-</div>
+    .status-pill.connected {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: var(--green-soft);
+      color: #6EE7B7;
+    }
 
-<div class="card"><h2>Kendaraanku</h2><div id="vehicleList"></div></div>
-</section>
-</div>
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
 
-<nav>
-<button class="active" onclick="show('beranda',this)">🏠<br>Beranda</button>
-<button onclick="show('belanja',this)">🧾<br>Belanja</button>
-<button onclick="show('bengkelPage',this)">🏆<br>Bengkel Murah</button>
-<button onclick="show('pengingat',this)">🔔<br>Pengingat</button>
-<button onclick="show('garasi',this)">🏍️<br>Kendaraanku</button>
-</nav>
+    .status-pill.connected .status-dot {
+      background: var(--green);
+    }
 
-<script>
-let kendaraan=[], belanja=[], pengingat=[];
-let receiptBase64='', receiptMime='image/jpeg';
-let items=[{nama:'',harga:0,kategori:'Oli'}];
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 15px;
+    }
 
-const $=id=>document.getElementById(id);
-const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
-sheetUrl.value=localStorage.getItem('motocare_sheet_url')||'';
-geminiKey.value=localStorage.getItem('motocare_gemini_key')||'';
-rTanggal.value=new Date().toISOString().slice(0,10);
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 14px 14px 86px 14px;
+    }
 
-function show(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- $(id).classList.add('active');
- if(btn){
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
- }
- render();
-}
+    .tab-page {
+      display: none;
+    }
 
-function activePlat(){return activeVehicle.value}
-function activeVeh(){return kendaraan.find(v=>String(v.plat).toUpperCase()===String(activePlat()).toUpperCase())}
+    .tab-page.active {
+      display: block;
+      animation: fadeIn 0.18s ease-out;
+    }
 
-function render(){
- const old=activeVehicle.value;
- activeVehicle.innerHTML=kendaraan.length
-  ? kendaraan.map(v=>`<option value="${v.plat}">${v.merk} ${v.tipe} (${v.plat})</option>`).join('')
-  : '<option value="">Belum ada kendaraan, hubungkan Sheet</option>';
- if(old && kendaraan.some(v=>v.plat===old)) activeVehicle.value=old;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
- const v=activeVeh();
- activeInfo.innerHTML=v
-  ? `<b>${v.merk} ${v.tipe}</b> <span class="badge">${Number(v.km||0).toLocaleString('id-ID')} KM</span><br><small>${v.plat} • ${v.jenis} • ${v.tahun}</small>`
-  : '<small>Data kendaraan belum termuat</small>';
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
 
- vehicleList.innerHTML=kendaraan.length
-  ? kendaraan.map(x=>`<p><b>${x.merk} ${x.tipe}</b><br><small>${x.plat} • ${x.jenis} • ${x.tahun} • ${Number(x.km||0).toLocaleString('id-ID')} KM</small></p><hr>`).join('')
-  : '<small>Belum ada kendaraan</small>';
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
 
- total.textContent=rp(belanja.reduce((a,b)=>a+Number(b.harga||0),0));
+    .muted {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
 
- belanjaList.innerHTML=belanja.length
-  ? [...belanja].reverse().map(b=>`<p><b>${b.item}</b><br><small>${b.tanggal} • ${b.bengkel} • ${b.kendaraan}</small><br>${rp(b.harga)}</p><hr>`).join('')
-  : '<small>Belum ada struk, foto dulu</small>';
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
 
- if(!belanja.length){
-  termurah.innerHTML='<p><b>Belum ada struk, foto dulu</b></p>';
- }else{
-  let g={};
-  belanja.forEach(b=>{(g[b.item]=g[b.item]||[]).push(b)});
-  termurah.innerHTML=Object.entries(g).map(([item,arr])=>{
-   let s=[...arr].sort((a,b)=>a.harga-b.harga);
-   return `<p><b>${item}</b><br>🏆 ${s[0].bengkel} — ${rp(s[0].harga)}<br><small>${arr.length} struk bukti</small></p><hr>`;
-  }).join('');
- }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
 
- const rem=v?pengingat.filter(p=>String(p.kendaraan).toUpperCase()===String(v.plat).toUpperCase()):[];
- const remHtml=rem.length
-  ? rem.map(p=>{
-     const sisa=Number(p.interval_km)- (Number(v.km)-Number(p.km_terakhir));
-     return `<p><b>${p.item}</b> — sisa ${sisa.toLocaleString('id-ID')} KM</p><hr>`;
-    }).join('')
-  : '<small>Belum ada pengingat untuk kendaraan ini</small>';
- reminderList.innerHTML=remHtml;
- reminderList2.innerHTML=remHtml;
+    .kpi-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
 
- receiptItems.innerHTML=items.map((it,i)=>`
- <div style="border:1px solid #1E293B;border-radius:12px;padding:10px;margin:8px 0">
-  <input value="${it.nama||''}" placeholder="Nama item"
-   oninput="items[${i}].nama=this.value">
-  <input type="number" value="${it.harga||0}" placeholder="Harga"
-   oninput="items[${i}].harga=Number(this.value)">
-  <select onchange="items[${i}].kategori=this.value">
-   ${['Oli','Sparepart','Jasa','Aksesoris'].map(c=>
-     `<option ${it.kategori===c?'selected':''}>${c}</option>`).join('')}
-  </select>
- </div>`).join('');
-}
+    .kpi-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      word-break: break-word;
+    }
 
-async function getSheet(){
- const url=sheetUrl.value.trim();
- const sep=url.includes('?')?'&':'?';
- const res=await fetch(`${url}${sep}action=getAll`,{method:'GET',redirect:'follow'});
- const json=JSON.parse(await res.text());
- if(!(json.ok===true || json.status==='ok')) throw new Error(json.message||'Respons tidak valid');
- return json.data||{};
-}
+    .kpi-val.orange {
+      color: var(--orange);
+    }
 
-async function connectSheet(){
- const url=sheetUrl.value.trim();
- if(!url.startsWith('https://script.google.com/')){
-  sheetResult.textContent='❌ URL tidak valid';return;
- }
- localStorage.setItem('motocare_sheet_url',url);
- sheetResult.textContent='Menghubungkan...';
- try{
-  const d=await getSheet();
-  kendaraan=d.kendaraan||[];
-  belanja=d.belanja||[];
-  pengingat=d.pengingat||[];
-  dot.classList.add('on');
-  statusText.textContent='Terhubung • MotoCare DB';
-  sheetResult.innerHTML='✅ Sukses terhubung ke MotoCare DB!<br><small>'+
-   kendaraan.length+' kendaraan, '+belanja.length+' belanja, '+
-   pengingat.length+' pengingat</small>';
-  render();
- }catch(e){
-  sheetResult.textContent='❌ Gagal: '+e.message;
- }
-}
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
 
-async function postSheet(payload){
- const url=sheetUrl.value.trim();
- if(!url) throw new Error('Hubungkan Sheet dulu');
- await fetch(url,{
-  method:'POST',
-  mode:'no-cors',
-  headers:{'Content-Type':'text/plain;charset=utf-8'},
-  body:JSON.stringify(payload)
- });
- await new Promise(r=>setTimeout(r,1500));
- await connectSheet();
-}
+    .btn:active {
+      transform: scale(0.98);
+    }
 
-async function addVehicle(){
- const v={
-  plat:vPlat.value.trim().toUpperCase(),
-  merk:vMerk.value.trim(),
-  tipe:vTipe.value.trim(),
-  tahun:Number(vTahun.value),
-  km:Number(vKm.value),
-  jenis:vJenis.value
- };
- if(!v.plat||!v.merk||!v.tipe){
-  vehicleStatus.textContent='❌ Plat, merk, tipe wajib diisi';return;
- }
- vehicleStatus.textContent='Menyimpan ke Sheet...';
- try{
-  await postSheet({action:'addKendaraan',kendaraan:v,...v});
-  vehicleStatus.textContent='✅ Kendaraan tersimpan, cek tab Kendaraan di Sheet';
- }catch(e){
-  vehicleStatus.textContent='❌ '+e.message;
- }
-}
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+    }
 
-function previewReceipt(e){
- const file=e.target.files[0];
- if(!file)return;
- receiptMime=file.type||'image/jpeg';
- const reader=new FileReader();
- reader.onload=()=>{
-  preview.innerHTML=`<img src="${reader.result}">`;
-  receiptBase64=String(reader.result).split(',')[1];
-  aiStatus.textContent='Foto siap, klik Baca Struk';
- };
- reader.readAsDataURL(file);
-}
+    .btn-primary:hover {
+      background: var(--orange-hover);
+    }
 
-function addItem(){
- items.push({nama:'',harga:0,kategori:'Sparepart'});
- render();
-}
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
 
-async function readReceipt(){
- const key=geminiKey.value.trim();
- if(!receiptBase64){aiStatus.textContent='❌ Foto struk dulu';return}
- if(!key){aiStatus.textContent='❌ Isi Gemini API Key dulu';return}
- localStorage.setItem('motocare_gemini_key',key);
- aiStatus.textContent='Gemini sedang membaca struk...';
- try{
-  const prompt='Baca struk bengkel ini. Kembalikan JSON saja: {"bengkel":"","tanggal":"YYYY-MM-DD","items":[{"nama":"","harga":0,"kategori":"Oli|Sparepart|Jasa|Aksesoris"}]}';
-  const res=await fetch(
-   'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key='+encodeURIComponent(key),
-   {method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({
-     contents:[{parts:[
-      {text:prompt},
-      {inlineData:{mimeType:receiptMime,data:receiptBase64}}
-     ]}],
-     generationConfig:{responseMimeType:'application/json'}
-    })});
-  const data=await res.json();
-  if(!res.ok) throw new Error(data.error?.message||'Gemini gagal');
-  const text=data.candidates[0].content.parts[0].text;
-  const parsed=JSON.parse(text.replace(/```json|```/g,'').trim());
-  rBengkel.value=parsed.bengkel||'';
-  if(parsed.tanggal) rTanggal.value=parsed.tanggal;
-  items=parsed.items||items;
-  aiStatus.textContent='✅ Struk terbaca, cek lalu Simpan ke Sheet';
-  render();
- }catch(e){
-  aiStatus.textContent='❌ '+e.message;
- }
-}
+    .btn-danger {
+      background: var(--red-soft);
+      color: #FCA5A5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
 
-async function saveReceipt(){
- const v=activeVeh();
- if(!v){aiStatus.textContent='❌ Pilih kendaraan dulu';return}
- const valid=items.filter(i=>i.nama.trim());
- if(!valid.length){aiStatus.textContent='❌ Item masih kosong';return}
+    .btn-success {
+      background: var(--green-soft);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
 
- const id='STRUK-'+Date.now().toString().slice(-6);
- const rows=valid.map(i=>({
-  tanggal:rTanggal.value,
-  bengkel:rBengkel.value.trim()||'Bengkel Umum',
-  item:i.nama.trim(),
-  kategori:i.kategori,
-  harga:Number(i.harga||0),
-  km:Number(rKm.value||v.km||0),
-  kendaraan:v.plat,
-  id_struk:id
- }));
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 12px;
+      border-radius: 9px;
+      width: auto;
+    }
 
- aiStatus.textContent='Menyimpan struk ke Sheet...';
- try{
-  await postSheet({action:'addBelanja',rows:rows,items:rows});
-  aiStatus.textContent='✅ Struk tersimpan, cek tab Belanja di Sheet';
- }catch(e){
-  aiStatus.textContent='❌ '+e.message;
- }
-}
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-render();
-if(sheetUrl.value) connectSheet();
-</script>
-</body></html>
+    /* Forms */
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="password"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      background: #0D1528;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 13px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--orange);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .badge-orange { background: var(--orange-soft); color: #FDBA74; }
+    .badge-green { background: var(--green-soft); color: #6EE7B7; }
+    .badge-yellow { background: var(--yellow-soft); color: #FCD34D; }
+    .badge-red { background: var(--red-soft); color: #FCA5A5; }
+    .badge-gray { background: var(--surface-2); color: var(--text-muted); }
+
+    /* List items */
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(36, 51, 82, 0.7);
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .item-row:first-child {
+      padding-top: 0;
+    }
+
+    .item-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #fff;
+      margin-bottom: 2px;
+      word-break: break-word;
+    }
+
+    .item-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .item-price {
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--orange);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #0D1528;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 7px 0 6px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 26px 16px;
+      color: var(--text-muted);
+    }
+
+    .empty-icon {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .empty-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      z-index: 40;
+      background: rgba(11, 18, 33, 0.97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 5px 2px;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+
+    .nav-btn .nav-ico {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      color: var(--orange);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 15, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 430px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      border-radius: 18px 18px 0 0;
+      padding: 16px 15px 24px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    /* Receipt preview */
+    .preview-img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #060A13;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .error-box {
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #FECACA;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 10px 0;
+      display: none;
+    }
+
+    .parsed-item-card {
+      background: #0D1528;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 390px;
+      width: calc(100% - 28px);
+      background: #1E293B;
+      color: #fff;
+      border: 1px solid var(--orange);
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 90;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      display: none;
+      text-align: center;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 120px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">M</div>
+        <div>Moto<span>Care</span></div>
+      </div>
+      <div class="header-right">
+        <button id="headerStatusBtn" class="status-pill" onclick="openTab('kendaraanku')">
+          <span class="status-dot"></span>
+          <span id="headerStatusText">Belum Terhubung</span>
+        </button>
+        <button class="icon-btn" title="Foto Struk AI" onclick="openFotoStrukModal()">📷</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- ================= TAB 1: BERANDA ================= -->
+      <section id="tab-beranda" class="tab-page active">
+        <div class="grid-2" style="margin-bottom: 12px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Belanja Bulan Ini</div>
+            <div class="kpi-val orange" id="kpiBulan">Rp 0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Belanja Tahun Ini</div>
+            <div class="kpi-val" id="kpiTahun">Rp 0</div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="margin-bottom: 12px; padding: 13px;" onclick="openFotoStrukModal()">
+          📷 Foto Struk AI (Gemini)
+        </button>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Pengingat Servis Terdekat</span>
+            <button class="btn btn-secondary btn-sm" onclick="openTab('pengingat')">Lihat Semua</button>
+          </div>
+          <div id="berandaPengingatList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Grafik Belanja Bulanan</span>
+            <span class="muted" id="chartYearLabel"></span>
+          </div>
+          <div id="berandaChartWrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Transaksi Struk Terakhir</span>
+            <button class="btn btn-secondary btn-sm" onclick="openTab('belanja')">Semua</button>
+          </div>
+          <div id="berandaBelanjaTerakhir"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: BELANJA ================= -->
+      <section id="tab-belanja" class="tab-page">
+        <div class="card">
+          <div class="btn-row" style="margin-bottom: 10px;">
+            <button class="btn btn-primary" style="flex:1;" onclick="openFotoStrukModal()">📷 Foto Struk AI</button>
+            <button class="btn btn-secondary btn-sm" onclick="syncFromSheet(true)">↻ Sync</button>
+          </div>
+          <input type="text" id="filterBelanjaSearch" placeholder="Cari item atau bengkel..." oninput="renderBelanja()" />
+          <div class="grid-2">
+            <select id="filterBelanjaKendaraan" onchange="renderBelanja()" style="margin-bottom: 0;">
+              <option value="">Semua Kendaraan</option>
+            </select>
+            <select id="filterBelanjaKategori" onchange="renderBelanja()" style="margin-bottom: 0;">
+              <option value="">Semua Kategori</option>
+              <option value="Oli">Oli</option>
+              <option value="Sparepart">Sparepart</option>
+              <option value="Jasa">Jasa</option>
+              <option value="Aksesoris">Aksesoris</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="belanjaList"></div>
+      </section>
+
+      <!-- ================= TAB 3: BENGKEL MURAH ================= -->
+      <section id="tab-bengkel" class="tab-page">
+        <div class="card">
+          <div class="card-title" style="margin-bottom: 6px;">
+            <span>Bengkel Termurah (Struk Asli)</span>
+            <span class="badge badge-green">Tanpa Dummy</span>
+          </div>
+          <p class="muted" style="margin: 0 0 10px;">
+            Dihitung murni dari struk asli yang tersimpan di tab Belanja Google Sheet.
+          </p>
+          <input type="text" id="filterBengkelSearch" placeholder="Cari nama item..." oninput="renderBengkelMurah()" />
+          <select id="filterBengkelKategori" onchange="renderBengkelMurah()" style="margin-bottom: 0;">
+            <option value="">Semua Kategori</option>
+            <option value="Oli">Oli</option>
+            <option value="Sparepart">Sparepart</option>
+            <option value="Jasa">Jasa</option>
+            <option value="Aksesoris">Aksesoris</option>
+          </select>
+        </div>
+
+        <div id="bengkelMurahList"></div>
+      </section>
+
+      <!-- ================= TAB 4: PENGINGAT ================= -->
+      <section id="tab-pengingat" class="tab-page">
+        <div class="card">
+          <div class="card-title">
+            <span>Rekomendasi Official (Terkunci)</span>
+            <span class="badge badge-orange">KM Official</span>
+          </div>
+          <label class="field-label">Pilih Kendaraan</label>
+          <select id="pengingatKendaraanSelect" onchange="renderPengingat()" style="margin-bottom: 6px;"></select>
+          <p class="muted" style="margin: 0;">
+            Interval dikunci sesuai jenis kendaraan (Matic/Bebek/Sport/Mobil) dan tidak bisa diubah bebas.
+          </p>
+        </div>
+
+        <div id="pengingatList"></div>
+      </section>
+
+      <!-- ================= TAB 5: KENDARAANKU ================= -->
+      <section id="tab-kendaraanku" class="tab-page">
+        <!-- Hubungkan Google Sheet -->
+        <div class="card">
+          <div class="card-title">
+            <span>Hubungkan Google Sheet</span>
+            <span id="sheetStatusBadge" class="badge badge-gray">Belum Terhubung</span>
+          </div>
+          <label class="field-label">URL Web App Apps Script (/exec)</label>
+          <input type="url" id="sheetUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+          <div class="btn-row">
+            <button class="btn btn-primary" style="flex:1;" onclick="saveAndTestSheet()">Simpan & Tes Koneksi</button>
+          </div>
+          <p id="sheetTestMsg" class="muted" style="margin: 8px 0 0;"></p>
+        </div>
+
+        <!-- Hubungkan Gemini AI -->
+        <div class="card">
+          <div class="card-title">
+            <span>Gemini AI (Baca Foto Struk)</span>
+            <span id="geminiStatusBadge" class="badge badge-gray">Belum Diset</span>
+          </div>
+          <p class="muted" style="margin: 0 0 8px;">
+            API Key disimpan <strong>hanya di HP ini</strong> (localStorage), tidak dikirim ke Google Sheet.
+          </p>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="margin-bottom: 10px; text-decoration: none;">
+            🔑 Hubungkan Gemini Saya
+          </a>
+          <label class="field-label">Tempel Gemini API Key</label>
+          <input type="password" id="geminiKeyInput" placeholder="AIza..." />
+          <button class="btn btn-success btn-sm" style="width:100%;" onclick="saveGeminiKey()">Simpan API Key di HP</button>
+        </div>
+
+        <!-- Daftar Kendaraan dari Sheet -->
+        <div class="card">
+          <div class="card-title">
+            <span>Daftar Kendaraan (dari Sheet)</span>
+            <button class="btn btn-primary btn-sm" onclick="openTambahKendaraanModal()">+ Tambah</button>
+          </div>
+          <div id="kendaraanList"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="beranda" onclick="openTab('beranda')">
+        <span class="nav-ico">🏠</span><span>Beranda</span>
+      </button>
+      <button class="nav-btn" data-tab="belanja" onclick="openTab('belanja')">
+        <span class="nav-ico">🧾</span><span>Belanja</span>
+      </button>
+      <button class="nav-btn" data-tab="bengkel" onclick="openTab('bengkel')">
+        <span class="nav-ico">🏷️</span><span>Bengkel Murah</span>
+      </button>
+      <button class="nav-btn" data-tab="pengingat" onclick="openTab('pengingat')">
+        <span class="nav-ico">🔔</span><span>Pengingat</span>
+      </button>
+      <button class="nav-btn" data-tab="kendaraanku" onclick="openTab('kendaraanku')">
+        <span class="nav-ico">🏍️</span><span>Kendaraanku</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= MODAL: FOTO STRUK + GEMINI ================= -->
+  <div id="modalFotoStruk" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title">📷 Foto Struk + Gemini AI</h3>
+        <button class="icon-btn" onclick="closeModal('modalFotoStruk')">✕</button>
+      </div>
+
+      <p class="muted" style="margin: 0 0 10px;">
+        Model: <strong>gemini-3.5-flash-lite</strong>. Foto struk langsung dibaca AI menjadi daftar item untuk dicek sebelum disimpan.
+      </p>
+
+      <input type="file" id="strukFileInput" accept="image/*" capture="environment" onchange="onSelectStrukFile(event)" style="margin-bottom: 10px; color: var(--text);" />
+      <img id="strukPreviewImg" class="preview-img" alt="Preview Struk" />
+
+      <div class="btn-row" style="margin-bottom: 10px;">
+        <button id="btnBacaGemini" class="btn btn-primary" onclick="processReceiptWithGemini()">
+          ✨ Baca Struk dengan Gemini AI
+        </button>
+      </div>
+
+      <div id="geminiErrorBox" class="error-box"></div>
+
+      <!-- Hasil Parsing untuk dicek & diedit -->
+      <div id="parsedReceiptForm" style="display: none; margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px;">
+        <div class="card-title" style="margin-bottom: 8px;">Cek & Edit Hasil Baca Struk</div>
+
+        <label class="field-label">Nama Bengkel</label>
+        <input type="text" id="editBengkel" placeholder="Nama bengkel" />
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label">Tanggal</label>
+            <input type="date" id="editTanggal" />
+          </div>
+          <div>
+            <label class="field-label">KM Saat Servis</label>
+            <input type="number" id="editKm" placeholder="cth: 12500" />
+          </div>
+        </div>
+
+        <label class="field-label">Kendaraan</label>
+        <select id="editKendaraan"></select>
+
+        <div class="card-title" style="margin-top: 4px;">
+          <span>Daftar Item</span>
+          <button class="btn btn-secondary btn-sm" onclick="addParsedItemRow()">+ Item</button>
+        </div>
+        <div id="parsedItemsContainer"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; font-weight:800;">
+          <span>Total Struk</span>
+          <span id="parsedTotalText" style="color:var(--orange); font-size:15px;">Rp 0</span>
+        </div>
+
+        <button class="btn btn-primary" onclick="saveParsedReceiptToSheet()">
+          💾 Simpan ke Sheet (Tab Belanja)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: TAMBAH KENDARAAN ================= -->
+  <div id="modalKendaraan" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title">Tambah / Edit Kendaraan</h3>
+        <button class="icon-btn" onclick="closeModal('modalKendaraan')">✕</button>
+      </div>
+      <label class="field-label">Plat Nomor *</label>
+      <input type="text" id="kPlat" placeholder="B 1234 ABC" />
+      <div class="grid-2">
+        <div>
+          <label class="field-label">Merk *</label>
+          <input type="text" id="kMerk" placeholder="Honda" />
+        </div>
+        <div>
+          <label class="field-label">Tipe *</label>
+          <input type="text" id="kTipe" placeholder="Vario 160" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label class="field-label">Tahun</label>
+          <input type="number" id="kTahun" placeholder="2024" />
+        </div>
+        <div>
+          <label class="field-label">KM Saat Ini *</label>
+          <input type="number" id="kKm" placeholder="8500" />
+        </div>
+      </div>
+      <label class="field-label">Jenis Kendaraan (menentukan interval official)</label>
+      <select id="kJenis">
+        <option value="Matic">Matic</option>
+        <option value="Bebek">Bebek</option>
+        <option value="Sport">Sport</option>
+        <option value="Mobil">Mobil</option>
+      </select>
+      <button class="btn btn-primary" onclick="submitKendaraan()">Simpan Kendaraan ke Sheet</button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: DETAIL BUKTI STRUK ================= -->
+  <div id="modalBuktiStruk" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="buktiTitle">Bukti Struk Asli</h3>
+        <button class="icon-btn" onclick="closeModal('modalBuktiStruk')">✕</button>
+      </div>
+      <div id="buktiContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ================= KONSTANTA & REKOMENDASI OFFICIAL (DIKUNCI) =================
+    const STORAGE_KEYS = {
+      SHEET_URL: "motocare_sheet_url",
+      GEMINI_KEY: "motocare_gemini_api_key",
+      CACHE_DATA: "motocare_sheet_cache"
+    };
+
+    const GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
+
+    const OFFICIAL_INTERVALS = {
+      Matic: [
+        { item: "Oli Mesin", interval_km: 4000 },
+        { item: "Oli Gardan", interval_km: 8000 },
+        { item: "Servis CVT", interval_km: 8000 },
+        { item: "Busi", interval_km: 8000 },
+        { item: "Filter Udara", interval_km: 16000 },
+        { item: "V-Belt", interval_km: 24000 },
+        { item: "Kampas Rem (cek)", interval_km: 4000 }
+      ],
+      Bebek: [
+        { item: "Oli Mesin", interval_km: 4000 },
+        { item: "Busi", interval_km: 8000 },
+        { item: "Filter Udara", interval_km: 16000 },
+        { item: "Rantai & Gear (cek)", interval_km: 4000 },
+        { item: "Kampas Rem (cek)", interval_km: 4000 }
+      ],
+      Sport: [
+        { item: "Oli Mesin", interval_km: 4000 },
+        { item: "Busi", interval_km: 8000 },
+        { item: "Filter Udara", interval_km: 16000 },
+        { item: "Rantai & Gear (cek)", interval_km: 4000 },
+        { item: "Air Radiator", interval_km: 12000 },
+        { item: "Kampas Rem (cek)", interval_km: 4000 }
+      ],
+      Mobil: [
+        { item: "Oli Mesin", interval_km: 10000 },
+        { item: "Filter Oli", interval_km: 10000 },
+        { item: "Busi", interval_km: 20000 },
+        { item: "Filter Udara", interval_km: 20000 },
+        { item: "Minyak Rem", interval_km: 20000 },
+        { item: "Kampas Rem (cek)", interval_km: 10000 }
+      ]
+    };
+
+    // ================= STATE =================
+    let state = {
+      sheetUrl: localStorage.getItem(STORAGE_KEYS.SHEET_URL) || "",
+      geminiKey: localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || "",
+      connected: false,
+      data: {
+        kendaraan: [],
+        belanja: [],
+        pengingat: [],
+        setting: []
+      },
+      selectedFileBase64: "",
+      selectedFileMime: "image/jpeg",
+      parsedItems: []
+    };
+
+    // ================= UTILITAS =================
+    function fmtRp(num) {
+      const n = Number(num || 0);
+      return "Rp " + n.toLocaleString("id-ID");
+    }
+
+    function fmtKm(num) {
+      return Number(num || 0).toLocaleString("id-ID") + " KM";
+    }
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function showToast(msg, duration = 2600) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), duration);
+    }
+
+    function openTab(tabName) {
+      document.querySelectorAll(".tab-page").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      const page = document.getElementById("tab-" + tabName);
+      if (page) page.classList.add("active");
+      const btn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+      if (btn) btn.classList.add("active");
+      renderAll();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function updateConnectionBadges() {
+      const pill = document.getElementById("headerStatusBtn");
+      const txt = document.getElementById("headerStatusText");
+      const badge = document.getElementById("sheetStatusBadge");
+      if (state.connected) {
+        pill.classList.add("connected");
+        txt.textContent = "Terhubung";
+        badge.className = "badge badge-green";
+        badge.textContent = "Terhubung";
+      } else {
+        pill.classList.remove("connected");
+        txt.textContent = "Belum Terhubung";
+        badge.className = "badge badge-gray";
+        badge.textContent = "Belum Terhubung";
+      }
+
+      const gBadge = document.getElementById("geminiStatusBadge");
+      if (state.geminiKey && state.geminiKey.trim().length > 10) {
+        gBadge.className = "badge badge-green";
+        gBadge.textContent = "Siap Dipakai";
+      } else {
+        gBadge.className = "badge badge-gray";
+        gBadge.textContent = "Belum Diset";
+      }
+    }
+
+    // ================= INTEGRASI GOOGLE SHEET =================
+    async function saveAndTestSheet() {
+      const url = document.getElementById("sheetUrlInput").value.trim();
+      const msgEl = document.getElementById("sheetTestMsg");
+      if (!url || !url.startsWith("https://")) {
+        msgEl.style.color = "#FCA5A5";
+        msgEl.textContent = "Masukkan URL Web App Apps Script yang valid (https://.../exec).";
+        return;
+      }
+
+      state.sheetUrl = url;
+      localStorage.setItem(STORAGE_KEYS.SHEET_URL, url);
+      msgEl.style.color = "#94A3B8";
+      msgEl.textContent = "Menguji koneksi ke Google Sheet...";
+
+      try {
+        const res = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), {
+          method: "GET"
+        });
+        const json = await res.json();
+        if (json && (json.ok === true || json.status === "ok")) {
+          state.connected = true;
+          state.data = {
+            kendaraan: Array.isArray(json.data?.kendaraan) ? json.data.kendaraan : [],
+            belanja: Array.isArray(json.data?.belanja) ? json.data.belanja : [],
+            pengingat: Array.isArray(json.data?.pengingat) ? json.data.pengingat : [],
+            setting: Array.isArray(json.data?.setting) ? json.data.setting : []
+          };
+          localStorage.setItem(STORAGE_KEYS.CACHE_DATA, JSON.stringify(state.data));
+          msgEl.style.color = "#6EE7B7";
+          msgEl.textContent = `Terhubung! Kendaraan: ${state.data.kendaraan.length}, Belanja: ${state.data.belanja.length}, Pengingat: ${state.data.pengingat.length}.`;
+          showToast("Google Sheet Terhubung!");
+          renderAll();
+        } else {
+          state.connected = false;
+          msgEl.style.color = "#FCA5A5";
+          msgEl.textContent = "Gagal: respons tidak mengembalikan ok:true atau status:'ok'. " + JSON.stringify(json);
+        }
+      } catch (err) {
+        state.connected = false;
+        msgEl.style.color = "#FCA5A5";
+        msgEl.textContent = "Error koneksi: " + (err.message || err);
+      }
+      updateConnectionBadges();
+    }
+
+    async function syncFromSheet(showNotice = false) {
+      if (!state.sheetUrl) {
+        if (showNotice) showToast("Hubungkan Google Sheet dulu di tab Kendaraanku.");
+        return;
+      }
+      try {
+        const res = await fetch(state.sheetUrl + (state.sheetUrl.includes("?") ? "&" : "?") + "t=" + Date.now(), {
+          method: "GET"
+        });
+        const json = await res.json();
+        if (json && (json.ok === true || json.status === "ok")) {
+          state.connected = true;
+          state.data = {
+            kendaraan: Array.isArray(json.data?.kendaraan) ? json.data.kendaraan : [],
+            belanja: Array.isArray(json.data?.belanja) ? json.data.belanja : [],
+            pengingat: Array.isArray(json.data?.pengingat) ? json.data.pengingat : [],
+            setting: Array.isArray(json.data?.setting) ? json.data.setting : []
+          };
+          localStorage.setItem(STORAGE_KEYS.CACHE_DATA, JSON.stringify(state.data));
+          updateConnectionBadges();
+          renderAll();
+          if (showNotice) showToast("Data disinkronkan dari Sheet.");
+        }
+      } catch (err) {
+        if (showNotice) showToast("Gagal sync: " + (err.message || err));
+      }
+    }
+
+    async function postToSheet(payload) {
+      if (!state.sheetUrl) {
+        showToast("URL Google Sheet belum dihubungkan!");
+        return false;
+      }
+      await fetch(state.sheetUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(payload)
+      });
+      return true;
+    }
+
+    function saveGeminiKey() {
+      const k = document.getElementById("geminiKeyInput").value.trim();
+      state.geminiKey = k;
+      localStorage.setItem(STORAGE_KEYS.GEMINI_KEY, k);
+      updateConnectionBadges();
+      showToast(k ? "Gemini API Key disimpan di HP ini." : "Gemini API Key dihapus.");
+    }
+
+    // ================= RENDER SEMUA =================
+    function renderAll() {
+      updateConnectionBadges();
+      populateVehicleSelects();
+      renderBeranda();
+      renderBelanja();
+      renderBengkelMurah();
+      renderPengingat();
+      renderKendaraanku();
+    }
+
+    function populateVehicleSelects() {
+      const list = state.data.kendaraan || [];
+
+      const fBelanja = document.getElementById("filterBelanjaKendaraan");
+      const curFB = fBelanja.value;
+      fBelanja.innerHTML = `<option value="">Semua Kendaraan</option>` +
+        list.map(k => `<option value="${esc(k.plat)}">${esc(k.plat)} - ${esc(k.merk)} ${esc(k.tipe)}</option>`).join("");
+      fBelanja.value = curFB;
+
+      const pSel = document.getElementById("pengingatKendaraanSelect");
+      const curPS = pSel.value;
+      if (list.length === 0) {
+        pSel.innerHTML = `<option value="">Belum ada kendaraan di Sheet</option>`;
+      } else {
+        pSel.innerHTML = list.map(k => `<option value="${esc(k.plat)}">${esc(k.plat)} - ${esc(k.merk)} ${esc(k.tipe)} (${esc(k.jenis)})</option>`).join("");
+        if (list.some(k => String(k.plat) === curPS)) pSel.value = curPS;
+      }
+
+      const eKend = document.getElementById("editKendaraan");
+      const curEK = eKend.value;
+      if (list.length === 0) {
+        eKend.innerHTML = `<option value="">(Umum / belum ada kendaraan)</option>`;
+      } else {
+        eKend.innerHTML = list.map(k => `<option value="${esc(k.plat)}">${esc(k.plat)} - ${esc(k.merk)} ${esc(k.tipe)}</option>`).join("");
+        if (list.some(k => String(k.plat) === curEK)) eKend.value = curEK;
+      }
+    }
+
+    // ================= BERANDA =================
+    function renderBeranda() {
+      const belanja = state.data.belanja || [];
+      const now = new Date();
+      const curYear = now.getFullYear();
+      const curMonth = now.getMonth() + 1;
+      const monthKey = `${curYear}-${String(curMonth).padStart(2, "0")}`;
+
+      let totalBulan = 0;
+      let totalTahun = 0;
+      const monthlyTotals = Array(12).fill(0);
+
+      belanja.forEach(b => {
+        const tgl = String(b.tanggal || "");
+        const harga = Number(b.harga || 0);
+        if (tgl.startsWith(monthKey)) totalBulan += harga;
+        if (tgl.startsWith(String(curYear))) {
+          totalTahun += harga;
+          const m = parseInt(tgl.slice(5, 7), 10);
+          if (m >= 1 && m <= 12) monthlyTotals[m - 1] += harga;
+        }
+      });
+
+      document.getElementById("kpiBulan").textContent = fmtRp(totalBulan);
+      document.getElementById("kpiTahun").textContent = fmtRp(totalTahun);
+      document.getElementById("chartYearLabel").textContent = String(curYear);
+
+      // SVG Bar Chart
+      const maxVal = Math.max(...monthlyTotals, 1);
+      const months = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+      let bars = "";
+      monthlyTotals.forEach((v, i) => {
+        const h = Math.max(3, Math.round((v / maxVal) * 82));
+        const x = i * 30 + 6;
+        const y = 92 - h;
+        const fill = (i + 1 === curMonth) ? "#F97316" : "#243352";
+        bars += `<rect x="${x}" y="${y}" width="18" height="${h}" rx="4" fill="${fill}" />`;
+        bars += `<text x="${x + 9}" y="108" text-anchor="middle" fill="#94A3B8" font-size="10">${months[i]}</text>`;
+      });
+      document.getElementById("berandaChartWrap").innerHTML = `
+        <svg viewBox="0 0 364 115" class="chart-svg">${bars}</svg>
+      `;
+
+      // Pengingat terdekat
+      const pWrap = document.getElementById("berandaPengingatList");
+      const allRem = computeAllReminders();
+      if (allRem.length === 0) {
+        pWrap.innerHTML = `<div class="muted">Belum ada pengingat aktif. Tambahkan kendaraan di tab <strong>Kendaraanku</strong> lalu klik <strong>Terapkan Pengingat Official</strong>.</div>`;
+      } else {
+        allRem.sort((a, b) => a.sisaKm - b.sisaKm);
+        pWrap.innerHTML = allRem.slice(0, 3).map(r => {
+          const bClass = r.status === "Terlambat" ? "badge-red" : r.status === "Segera" ? "badge-yellow" : "badge-green";
+          const sisaText = r.sisaKm <= 0 ? `Lewat ${fmtKm(Math.abs(r.sisaKm))}` : `Sisa ${fmtKm(r.sisaKm)}`;
+          return `
+            <div class="item-row">
+              <div class="item-main">
+                <div class="item-title">${esc(r.item)} <span class="muted">(${esc(r.kendaraan)})</span></div>
+                <div class="item-sub">Interval official ${fmtKm(r.intervalKm)} • ${sisaText}</div>
+              </div>
+              <span class="badge ${bClass}">${r.status}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Belanja terakhir
+      const bWrap = document.getElementById("berandaBelanjaTerakhir");
+      if (belanja.length === 0) {
+        bWrap.innerHTML = `<div class="muted">Belum ada struk tercatat. Tap <strong>Foto Struk AI</strong> di atas untuk mulai mencatat.</div>`;
+      } else {
+        const sorted = [...belanja].sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal)));
+        bWrap.innerHTML = sorted.slice(0, 3).map(b => `
+          <div class="item-row">
+            <div class="item-main">
+              <div class="item-title">${esc(b.item)}</div>
+              <div class="item-sub">${esc(b.bengkel)} • ${esc(b.tanggal)}</div>
+            </div>
+            <div class="item-price">${fmtRp(b.harga)}</div>
+          </div>
+        `).join("");
+      }
+    }
+
+    // ================= BELANJA =================
+    function renderBelanja() {
+      const wrap = document.getElementById("belanjaList");
+      const q = (document.getElementById("filterBelanjaSearch").value || "").trim().toLowerCase();
+      const fk = document.getElementById("filterBelanjaKendaraan").value;
+      const fkat = document.getElementById("filterBelanjaKategori").value;
+
+      let rows = [...(state.data.belanja || [])];
+      if (q) {
+        rows = rows.filter(b =>
+          String(b.item || "").toLowerCase().includes(q) ||
+          String(b.bengkel || "").toLowerCase().includes(q)
+        );
+      }
+      if (fk) rows = rows.filter(b => String(b.kendaraan || "").toUpperCase().includes(fk.toUpperCase()));
+      if (fkat) rows = rows.filter(b => String(b.kategori || "").toLowerCase() === fkat.toLowerCase());
+
+      rows.sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal)));
+
+      if (rows.length === 0) {
+        wrap.innerHTML = `
+          <div class="card empty-state">
+            <div class="empty-icon">🧾</div>
+            <div class="empty-title">Belum ada catatan belanja</div>
+            <div class="muted">Foto struk bengkel pakai Gemini AI untuk mencatat otomatis.</div>
+          </div>`;
+        return;
+      }
+
+      wrap.innerHTML = rows.map(b => `
+        <div class="card" style="padding:12px; margin-bottom:10px;">
+          <div class="item-row" style="padding:0;">
+            <div class="item-main">
+              <div class="item-title">${esc(b.item)}</div>
+              <div class="item-sub">${esc(b.bengkel)} • ${esc(b.tanggal)} ${b.km ? "• " + fmtKm(b.km) : ""}</div>
+              <div style="margin-top:5px; display:flex; gap:6px; flex-wrap:wrap;">
+                <span class="badge badge-orange">${esc(b.kategori)}</span>
+                ${b.kendaraan ? `<span class="badge badge-gray">${esc(b.kendaraan)}</span>` : ""}
+              </div>
+            </div>
+            <div class="item-price">${fmtRp(b.harga)}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ================= BENGKEL TERMURAH (STRICT: HANYA STRUK ASLI) =================
+    function renderBengkelMurah() {
+      const wrap = document.getElementById("bengkelMurahList");
+      const allBelanja = state.data.belanja || [];
+
+      if (allBelanja.length === 0) {
+        wrap.innerHTML = `
+          <div class="card empty-state">
+            <div class="empty-icon">🏷️</div>
+            <div class="empty-title">Belum ada struk, foto dulu</div>
+            <div class="muted" style="margin-bottom:12px;">
+              Perbandingan bengkel hanya dihitung dari struk asli kamu di tab Belanja.
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openFotoStrukModal()">📷 Foto Struk AI</button>
+          </div>`;
+        return;
+      }
+
+      const q = (document.getElementById("filterBengkelSearch").value || "").trim().toLowerCase();
+      const fkat = document.getElementById("filterBengkelKategori").value;
+
+      const grouped = {};
+      allBelanja.forEach(b => {
+        const nama = String(b.item || "").trim();
+        if (!nama) return;
+        if (q && !nama.toLowerCase().includes(q) && !String(b.bengkel || "").toLowerCase().includes(q)) return;
+        if (fkat && String(b.kategori || "").toLowerCase() !== fkat.toLowerCase()) return;
+
+        const key = nama.toLowerCase();
+        if (!grouped[key]) grouped[key] = { label: nama, kategori: b.kategori || "", bukti: [] };
+        grouped[key].bukti.push(b);
+      });
+
+      const keys = Object.keys(grouped);
+      if (keys.length === 0) {
+        wrap.innerHTML = `<div class="card empty-state"><div class="empty-title">Tidak ada item yang cocok</div></div>`;
+        return;
+      }
+
+      window.__bengkelGroups = grouped;
+
+      wrap.innerHTML = keys.map(key => {
+        const g = grouped[key];
+        const byShop = {};
+        g.bukti.forEach(tx => {
+          const shop = String(tx.bengkel || "Tanpa Nama").trim();
+          const h = Number(tx.harga || 0);
+          if (!byShop[shop]) byShop[shop] = { shop, min: h, max: h, sum: 0, count: 0, lastDate: "" };
+          byShop[shop].min = Math.min(byShop[shop].min, h);
+          byShop[shop].max = Math.max(byShop[shop].max, h);
+          byShop[shop].sum += h;
+          byShop[shop].count += 1;
+          if (String(tx.tanggal) > byShop[shop].lastDate) byShop[shop].lastDate = String(tx.tanggal);
+        });
+
+        const shops = Object.values(byShop).sort((a, b) => a.min - b.min);
+        const cheapest = shops[0];
+        const safeKey = encodeURIComponent(key);
+
+        return `
+          <div class="card" style="cursor:pointer;" onclick="openBuktiModal('${safeKey}')">
+            <div class="card-title" style="margin-bottom:4px;">
+              <span>${esc(g.label)}</span>
+              <span class="badge badge-green">PALING MURAH</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <div>
+                <div style="font-weight:800; color:#fff; font-size:14px;">${esc(cheapest.shop)}</div>
+                <div class="muted">${g.bukti.length} struk bukti • Tap untuk detail</div>
+              </div>
+              <div style="font-weight:900; color:var(--green); font-size:15px;">${fmtRp(cheapest.min)}</div>
+            </div>
+            ${shops.length > 1 ? shops.slice(1).map(s => `
+              <div class="muted" style="border-top:1px solid rgba(36,51,82,0.6); padding-top:5px; margin-top:5px; display:flex; justify-content:space-between;">
+                <span>${esc(s.shop)} (${s.count}x)</span>
+                <span>${fmtRp(s.min)} • <strong style="color:#FCA5A5;">+${fmtRp(s.min - cheapest.min)}</strong></span>
+              </div>
+            `).join("") : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openBuktiModal(encodedKey) {
+      const key = decodeURIComponent(encodedKey);
+      const g = (window.__bengkelGroups || {})[key];
+      if (!g) return;
+      document.getElementById("buktiTitle").textContent = "Bukti Struk: " + g.label;
+      document.getElementById("buktiContent").innerHTML = g.bukti
+        .sort((a, b) => Number(a.harga) - Number(b.harga))
+        .map(b => `
+          <div class="parsed-item-card">
+            <div style="display:flex; justify-content:space-between; font-weight:700;">
+              <span>${esc(b.bengkel)}</span>
+              <span style="color:var(--orange);">${fmtRp(b.harga)}</span>
+            </div>
+            <div class="muted">${esc(b.tanggal)} • ${esc(b.kendaraan || "-")} ${b.km ? "• " + fmtKm(b.km) : ""}</div>
+          </div>
+        `).join("");
+      openModal("modalBuktiStruk");
+    }
+
+    // ================= PENGINGAT (WAJIB REKOMENDASI OFFICIAL) =================
+    function computeAllReminders() {
+      const out = [];
+      const kendaraanMap = {};
+      (state.data.kendaraan || []).forEach(k => {
+        kendaraanMap[String(k.plat).toUpperCase()] = k;
+      });
+
+      (state.data.pengingat || []).forEach(p => {
+        const plat = String(p.kendaraan || "").toUpperCase();
+        const k = kendaraanMap[plat];
+        if (!k) return;
+        const kmNow = Number(k.km || 0);
+        const kmLast = Number(p.km_terakhir || 0);
+        const intervalKm = Number(p.interval_km || 0);
+        if (intervalKm <= 0) return;
+
+        const used = Math.max(0, kmNow - kmLast);
+        const sisaKm = intervalKm - used;
+        const pct = Math.min(100, Math.round((used / intervalKm) * 100));
+        let status = "Aman";
+        if (sisaKm <= 0) status = "Terlambat";
+        else if (sisaKm <= Math.round(intervalKm * 0.15) || sisaKm <= 500) status = "Segera";
+
+        out.push({
+          item: p.item,
+          kendaraan: k.plat,
+          intervalKm,
+          kmLast,
+          kmNow,
+          sisaKm,
+          pct,
+          status
+        });
+      });
+      return out;
+    }
+
+    function renderPengingat() {
+      const wrap = document.getElementById("pengingatList");
+      const plat = document.getElementById("pengingatKendaraanSelect").value;
+      if (!plat) {
+        wrap.innerHTML = `<div class="card empty-state"><div class="empty-title">Belum ada kendaraan</div><div class="muted">Tambahkan kendaraan dulu di tab Kendaraanku.</div></div>`;
+        return;
+      }
+
+      const k = (state.data.kendaraan || []).find(v => String(v.plat) === plat);
+      if (!k) return;
+
+      const official = OFFICIAL_INTERVALS[k.jenis] || OFFICIAL_INTERVALS.Matic;
+      const savedMap = {};
+      (state.data.pengingat || []).forEach(p => {
+        if (String(p.kendaraan || "").toUpperCase() === String(k.plat).toUpperCase()) {
+          savedMap[String(p.item).toLowerCase()] = p;
+        }
+      });
+
+      wrap.innerHTML = official.map(def => {
+        const saved = savedMap[def.item.toLowerCase()];
+        const kmLast = saved ? Number(saved.km_terakhir || 0) : 0;
+        const kmNow = Number(k.km || 0);
+        const intervalKm = def.interval_km; // DIKUNCI dari rekomendasi official
+        const used = Math.max(0, kmNow - kmLast);
+        const sisaKm = intervalKm - used;
+        const pct = Math.min(100, Math.round((used / intervalKm) * 100));
+
+        let status = "Aman";
+        let color = "var(--green)";
+        let badge = "badge-green";
+        if (sisaKm <= 0) { status = "Terlambat"; color = "var(--red)"; badge = "badge-red"; }
+        else if (sisaKm <= Math.round(intervalKm * 0.15) || sisaKm <= 500) { status = "Segera"; color = "var(--yellow)"; badge = "badge-yellow"; }
+
+        const safeItem = esc(def.item).replace(/'/g, "\\'");
+        const safePlat = esc(k.plat).replace(/'/g, "\\'");
+
+        return `
+          <div class="card">
+            <div class="card-title" style="margin-bottom:4px;">
+              <span>${esc(def.item)}</span>
+              <span class="badge ${badge}">${status}</span>
+            </div>
+            <div class="muted">
+              Interval Official (${esc(k.jenis)}): <strong>${fmtKm(intervalKm)}</strong> • Terakhir: ${fmtKm(kmLast)}
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-bar" style="width:${pct}%; background:${color};"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span style="font-size:12px; font-weight:700; color:${color};">
+                ${sisaKm <= 0 ? `Lewat ${fmtKm(Math.abs(sisaKm))}` : `Sisa ${fmtKm(sisaKm)}`}
+              </span>
+              <button class="btn btn-success btn-sm" onclick="markSudahGanti('${safePlat}', '${safeItem}', ${intervalKm}, ${kmNow})">
+                ✓ Sudah Ganti
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function markSudahGanti(plat, item, intervalKm, kmNow) {
+      const payload = {
+        action: "updatePengingat",
+        item: item,
+        interval_km: intervalKm,
+        km_terakhir: kmNow,
+        kendaraan: plat
+      };
+      await postToSheet(payload);
+
+      // Update state lokal agar responsif
+      const idx = state.data.pengingat.findIndex(p =>
+        String(p.item).toLowerCase() === item.toLowerCase() &&
+        String(p.kendaraan).toUpperCase() === plat.toUpperCase()
+      );
+      if (idx >= 0) {
+        state.data.pengingat[idx].km_terakhir = kmNow;
+        state.data.pengingat[idx].interval_km = intervalKm;
+      } else {
+        state.data.pengingat.push({ item, interval_km: intervalKm, km_terakhir: kmNow, kendaraan: plat });
+      }
+      localStorage.setItem(STORAGE_KEYS.CACHE_DATA, JSON.stringify(state.data));
+      renderAll();
+      showToast(`Pengingat ${item} direset ke ${fmtKm(kmNow)}.`);
+    }
+
+    // ================= KENDARAANKU =================
+    function renderKendaraanku() {
+      const wrap = document.getElementById("kendaraanList");
+      const list = state.data.kendaraan || [];
+
+      if (list.length === 0) {
+        wrap.innerHTML = `<div class="empty-state" style="padding:14px 8px;"><div class="muted">Belum ada kendaraan di Sheet. Tap <strong>+ Tambah</strong> di atas.</div></div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(k => {
+        const safePlat = esc(k.plat).replace(/'/g, "\\'");
+        const safeJenis = esc(k.jenis || "Matic").replace(/'/g, "\\'");
+        const km = Number(k.km || 0);
+        return `
+          <div class="parsed-item-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <div style="font-weight:800; font-size:14px; color:#fff;">${esc(k.merk)} ${esc(k.tipe)}</div>
+                <div class="muted">${esc(k.plat)} • Tahun ${esc(k.tahun || "-")} • <strong>${fmtKm(km)}</strong></div>
+              </div>
+              <span class="badge badge-orange">${esc(k.jenis)}</span>
+            </div>
+            <div class="btn-row" style="margin-top:10px;">
+              <button class="btn btn-secondary btn-sm" style="flex:1;" onclick="applyOfficialReminders('${safePlat}', '${safeJenis}', ${km})">
+                Terapkan Pengingat Official
+              </button>
+              <button class="btn btn-danger btn-sm" onclick="deleteKendaraan('${safePlat}')">
+                HAPUS KENDARAAN
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openTambahKendaraanModal() {
+      document.getElementById("kPlat").value = "";
+      document.getElementById("kMerk").value = "";
+      document.getElementById("kTipe").value = "";
+      document.getElementById("kTahun").value = "";
+      document.getElementById("kKm").value = "";
+      document.getElementById("kJenis").value = "Matic";
+      openModal("modalKendaraan");
+    }
+
+    async function submitKendaraan() {
+      const plat = document.getElementById("kPlat").value.trim().toUpperCase();
+      const merk = document.getElementById("kMerk").value.trim();
+      const tipe = document.getElementById("kTipe").value.trim();
+      const tahun = Number(document.getElementById("kTahun").value || 0);
+      const km = Number(document.getElementById("kKm").value || 0);
+      const jenis = document.getElementById("kJenis").value;
+
+      if (!plat || !merk || !tipe) {
+        showToast("Plat, Merk, dan Tipe wajib diisi!");
+        return;
+      }
+
+      const payload = { action: "addKendaraan", plat, merk, tipe, tahun, km, jenis };
+      await postToSheet(payload);
+
+      const idx = state.data.kendaraan.findIndex(v => String(v.plat).toUpperCase() === plat);
+      if (idx >= 0) state.data.kendaraan[idx] = { plat, merk, tipe, tahun, km, jenis };
+      else state.data.kendaraan.push({ plat, merk, tipe, tahun, km, jenis });
+
+      localStorage.setItem(STORAGE_KEYS.CACHE_DATA, JSON.stringify(state.data));
+      closeModal("modalKendaraan");
+      renderAll();
+      showToast("Kendaraan disimpan ke Sheet!");
+    }
+
+    async function deleteKendaraan(plat) {
+      if (!confirm(`Yakin ingin menghapus kendaraan ${plat}?\n\nData kendaraan dan pengingatnya akan dihapus dari aplikasi & Sheet. Riwayat Belanja tetap disimpan.`)) {
+        return;
+      }
+      await postToSheet({ action: "deleteKendaraan", plat });
+
+      state.data.kendaraan = state.data.kendaraan.filter(v => String(v.plat).toUpperCase() !== plat.toUpperCase());
+      state.data.pengingat = state.data.pengingat.filter(p => String(p.kendaraan).toUpperCase() !== plat.toUpperCase());
+      localStorage.setItem(STORAGE_KEYS.CACHE_DATA, JSON.stringify(state.data));
+      renderAll();
+      showToast(`Kendaraan ${plat} dihapus (riwayat Belanja aman).`);
+    }
+
+    async function applyOfficialReminders(plat, jenis, kmNow) {
+      const list = OFFICIAL_INTERVALS[jenis] || OFFICIAL_INTERVALS.Matic;
+      const rows = list.map(def => ({
+        item: def.item,
+        interval_km: def.interval_km,
+        km_terakhir: kmNow,
+        kendaraan: plat
+      }));
+
+      await postToSheet({ action: "updatePengingat", rows });
+
+      rows.forEach(r => {
+        const idx = state.data.pengingat.findIndex(p =>
+          String(p.item).toLowerCase() === r.item.toLowerCase() &&
+          String(p.kendaraan).toUpperCase() === plat.toUpperCase()
+        );
+        if (idx >= 0) state.data.pengingat[idx] = r;
+        else state.data.pengingat.push(r);
+      });
+      localStorage.setItem(STORAGE_KEYS.CACHE_DATA, JSON.stringify(state.data));
+      renderAll();
+      showToast(`Pengingat official (${jenis}) diterapkan untuk ${plat}!`);
+    }
+
+    // ================= FOTO STRUK + GEMINI 3.5 FLASH-LITE =================
+    function openFotoStrukModal() {
+      document.getElementById("geminiErrorBox").style.display = "none";
+      document.getElementById("geminiErrorBox").textContent = "";
+      document.getElementById("parsedReceiptForm").style.display = "none";
+      document.getElementById("strukFileInput").value = "";
+      document.getElementById("strukPreviewImg").style.display = "none";
+      state.selectedFileBase64 = "";
+      state.parsedItems = [];
+      populateVehicleSelects();
+      openModal("modalFotoStruk");
+    }
+
+    function onSelectStrukFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      state.selectedFileMime = file.type || "image/jpeg";
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const dataUrl = ev.target.result;
+        const img = document.getElementById("strukPreviewImg");
+        img.src = dataUrl;
+        img.style.display = "block";
+        state.selectedFileBase64 = String(dataUrl).split(",")[1] || "";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function showGeminiError(msg) {
+      const box = document.getElementById("geminiErrorBox");
+      box.textContent = msg;
+      box.style.display = "block";
+    }
+
+    async function processReceiptWithGemini() {
+      const errBox = document.getElementById("geminiErrorBox");
+      errBox.style.display = "none";
+      errBox.textContent = "";
+
+      if (!state.geminiKey || state.geminiKey.trim().length < 5) {
+        showGeminiError("API Key Gemini belum diisi. Buka tab Kendaraanku → Hubungkan Gemini Saya → tempel API Key di HP.");
+        return;
+      }
+      if (!state.selectedFileBase64) {
+        showGeminiError("Silakan ambil atau pilih foto struk terlebih dahulu.");
+        return;
+      }
+
+      const btn = document.getElementById("btnBacaGemini");
+      btn.disabled = true;
+      btn.textContent = "Membaca struk dengan Gemini AI...";
+
+      const promptText =
+        'Baca foto struk bengkel ini dan kembalikan JSON murni saja tanpa markdown. ' +
+        'Format: {"bengkel":"","tanggal":"YYYY-MM-DD","items":[{"nama":"","harga":0,"kategori":"Oli|Sparepart|Jasa|Aksesoris"}]}. ' +
+        'Harga berupa angka rupiah penuh tanpa titik/koma. Kategori wajib salah satu: Oli, Sparepart, Jasa, Aksesoris.';
+
+      try {
+        const url = `${GEMINI_ENDPOINT}?key=${encodeURIComponent(state.geminiKey.trim())}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: promptText },
+                { inline_data: { mime_type: state.selectedFileMime, data: state.selectedFileBase64 } }
+              ]
+            }],
+            generationConfig: {
+              responseMimeType: "application/json"
+            }
+          })
+        });
+
+        const rawText = await res.text();
+        if (!res.ok) {
+          showGeminiError(`Gemini API Error (${res.status}):\n${rawText}`);
+          return;
+        }
+
+        const data = JSON.parse(rawText);
+        const contentText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        if (!contentText) {
+          showGeminiError("Respons Gemini kosong:\n" + rawText);
+          return;
+        }
+
+        const cleaned = contentText.replace(/```json/gi, "").replace(/```/g, "").trim();
+        const parsed = JSON.parse(cleaned);
+
+        document.getElementById("editBengkel").value = parsed.bengkel || "";
+        document.getElementById("editTanggal").value = parsed.tanggal || new Date().toISOString().slice(0, 10);
+        state.parsedItems = Array.isArray(parsed.items) ? parsed.items.map(it => ({
+          nama: it.nama || "",
+          harga: Number(it.harga || 0),
+          kategori: ["Oli", "Sparepart", "Jasa", "Aksesoris"].includes(it.kategori) ? it.kategori : "Sparepart"
+        })) : [];
+
+        renderParsedItems();
+        document.getElementById("parsedReceiptForm").style.display = "block";
+      } catch (err) {
+        showGeminiError("Error memproses Gemini: " + (err && err.stack ? err.message : String(err)));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ Baca Struk dengan Gemini AI";
+      }
+    }
+
+    function renderParsedItems() {
+      const container = document.getElementById("parsedItemsContainer");
+      let total = 0;
+      container.innerHTML = state.parsedItems.map((it, idx) => {
+        total += Number(it.harga || 0);
+        return `
+          <div class="parsed-item-card">
+            <input type="text" value="${esc(it.nama)}" placeholder="Nama item"
+              oninput="state.parsedItems[${idx}].nama = this.value" />
+            <div class="grid-2" style="margin-bottom:0;">
+              <input type="number" value="${Number(it.harga || 0)}" placeholder="Harga"
+                oninput="state.parsedItems[${idx}].harga = Number(this.value || 0); updateParsedTotal();" style="margin-bottom:0;" />
+              <select onchange="state.parsedItems[${idx}].kategori = this.value" style="margin-bottom:0;">
+                <option value="Oli" ${it.kategori === "Oli" ? "selected" : ""}>Oli</option>
+                <option value="Sparepart" ${it.kategori === "Sparepart" ? "selected" : ""}>Sparepart</option>
+                <option value="Jasa" ${it.kategori === "Jasa" ? "selected" : ""}>Jasa</option>
+                <option value="Aksesoris" ${it.kategori === "Aksesoris" ? "selected" : ""}>Aksesoris</option>
+              </select>
+            </div>
+            <button class="btn btn-danger btn-sm" style="margin-top:6px;" onclick="state.parsedItems.splice(${idx}, 1); renderParsedItems();">Hapus Item</button>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("parsedTotalText").textContent = fmtRp(total);
+    }
+
+    function updateParsedTotal() {
+      const total = state.parsedItems.reduce((s, it) => s + Number(it.harga || 0), 0);
+      document.getElementById("parsedTotalText").textContent = fmtRp(total);
+    }
+
+    function addParsedItemRow() {
+      state.parsedItems.push({ nama: "", harga: 0, kategori: "Sparepart" });
+      renderParsedItems();
+    }
+
+    async function saveParsedReceiptToSheet() {
+      const bengkel = document.getElementById("editBengkel").value.trim();
+      const tanggal = document.getElementById("editTanggal").value || new Date().toISOString().slice(0, 10);
+      const km = Number(document.getElementById("editKm").value || 0);
+      const kendaraan = document.getElementById("editKendaraan").value || "";
+      const idStruk = "STRUK-" + Date.now();
+
+      const rows = state.parsedItems
+        .filter(it => String(it.nama || "").trim() !== "")
+        .map(it => ({
+          tanggal,
+          bengkel,
+          item: String(it.nama).trim(),
+          kategori: it.kategori || "Sparepart",
+          harga: Number(it.harga || 0),
+          km,
+          kendaraan,
+          id_struk: idStruk
+        }));
+
+      if (rows.length === 0) {
+        showToast("Tambahkan minimal 1 item struk.");
+        return;
+      }
+
+      await postToSheet({ action: "addBelanja", rows });
+      state.data.belanja.push(...rows);
+      localStorage.setItem(STORAGE_KEYS.CACHE_DATA, JSON.stringify(state.data));
+      closeModal("modalFotoStruk");
+      renderAll();
+      openTab("belanja");
+      showToast(`${rows.length} item struk disimpan ke Sheet!`);
+    }
+
+    // ================= INIT =================
+    (function init() {
+      document.getElementById("sheetUrlInput").value = state.sheetUrl;
+      document.getElementById("geminiKeyInput").value = state.geminiKey;
+
+      const cached = localStorage.getItem(STORAGE_KEYS.CACHE_DATA);
+      if (cached) {
+        try { state.data = JSON.parse(cached); } catch (e) {}
+      }
+
+      renderAll();
+      if (state.sheetUrl) {
+        syncFromSheet(false);
+      }
+    })();
+  </script>
+</body>
+</html>
+index.html
+Displaying index.html.
